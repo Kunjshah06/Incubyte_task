@@ -6,9 +6,9 @@
   body {
     @apply bg-canvas text-ink font-sans antialiased transition-colors duration-300 selection:bg-indigo-100 selection:text-indigo-900 dark:bg-[#070B19] dark:text-slate-100 dark:selection:bg-indigo-500/30 dark:selection:text-indigo-100;
     background-image:
-      radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.08) 0px, transparent 45%),
-      radial-gradient(at 100% 10%, rgba(236, 72, 153, 0.07) 0px, transparent 40%),
-      radial-gradient(at 50% 100%, rgba(6, 182, 212, 0.06) 0px, transparent 50%);
+      radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.09) 0px, transparent 45%),
+      radial-gradient(at 100% 10%, rgba(236, 72, 153, 0.08) 0px, transparent 40%),
+      radial-gradient(at 50% 100%, rgba(6, 182, 212, 0.07) 0px, transparent 50%);
     background-attachment: fixed;
   }
 
@@ -22,6 +22,22 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.hero-surface {
+  background:
+    radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 88% 15%, rgba(217, 70, 239, 0.12) 0%, transparent 42%),
+    radial-gradient(circle at 55% 100%, rgba(6, 182, 212, 0.1) 0%, transparent 45%),
+    linear-gradient(135deg, #eef2ff 0%, #f5f3ff 52%, #fdf2f8 100%);
+}
+
+html.dark .hero-surface {
+  background:
+    radial-gradient(circle at 12% 20%, rgba(99, 102, 241, 0.42) 0%, transparent 45%),
+    radial-gradient(circle at 82% 15%, rgba(217, 70, 239, 0.28) 0%, transparent 42%),
+    radial-gradient(circle at 55% 95%, rgba(14, 165, 233, 0.24) 0%, transparent 45%),
+    linear-gradient(135deg, #0b1026 0%, #15183b 52%, #1d1542 100%);
 }
 
 .hero-aurora {

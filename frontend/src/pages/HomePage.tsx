@@ -92,21 +92,24 @@ export function HomePage() {
 
   return (
     <div>
-      {/* Aurora Gradient Hero */}
-      <section className="hero-aurora border-b border-indigo-950/60 text-white">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+      {/* Adaptive Light / Dark Gradient Hero */}
+      <section className="hero-surface border-b border-indigo-100/90 dark:border-indigo-950/60 transition-colors duration-300">
+        <div className="mx-auto max-w-7xl px-4 py-7 sm:px-6 sm:py-9 lg:px-8">
           <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full glass-dark px-3.5 py-1 font-mono text-[11px] font-medium uppercase tracking-widest text-cyan-200">
-              <Sparkles className="h-3.5 w-3.5 text-fuchsia-300" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200/80 bg-white/80 px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-indigo-700 shadow-sm backdrop-blur-sm dark:border-white/15 dark:bg-white/10 dark:text-cyan-200">
+              <Sparkles
+                className="h-3.5 w-3.5 text-fuchsia-600 dark:text-fuchsia-300"
+                aria-hidden="true"
+              />
               Live Season • Interactive Seat Selection
             </span>
-            <h1 className="mt-3.5 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
+            <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
               Discover upcoming events and reserve your seats{' '}
-              <span className="bg-gradient-to-r from-cyan-300 via-indigo-200 to-fuchsia-300 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 dark:from-cyan-300 dark:via-indigo-200 dark:to-fuchsia-300 bg-clip-text text-transparent">
                 in seconds.
               </span>
             </h1>
-            <p className="mt-3 text-sm leading-relaxed text-indigo-100/85 sm:text-base">
+            <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-indigo-100/85 sm:text-base">
               Browse concerts, tech summits, theatre premieres, and sporting finals with interactive
               venue seat maps and atomic PostgreSQL reservations.
             </p>
@@ -114,11 +117,11 @@ export function HomePage() {
 
           <form
             onSubmit={handleSearchSubmit}
-            className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center"
+            className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:items-center"
           >
             <div className="relative flex-1">
               <Search
-                className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-indigo-200"
+                className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-indigo-300"
                 aria-hidden="true"
               />
               <input
@@ -133,18 +136,18 @@ export function HomePage() {
                 }}
                 placeholder="Search by event name, venue, or event code..."
                 aria-label="Search events"
-                className="w-full rounded-xl border border-white/20 bg-white/10 backdrop-blur-md py-3 pl-11 pr-4 text-sm text-white placeholder:text-indigo-200/75 shadow-sm focus:border-cyan-300 focus:bg-white/15 focus:outline-none focus:ring-2 focus:ring-cyan-300/30 transition-all"
+                className="w-full rounded-xl border border-slate-200/90 bg-white/95 py-2.5 pl-11 pr-4 text-sm text-slate-900 placeholder:text-slate-400 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-white/20 dark:bg-white/10 dark:text-white dark:placeholder:text-indigo-200/75 dark:backdrop-blur-md dark:focus:border-cyan-300 dark:focus:bg-white/15 dark:focus:ring-cyan-300/30 transition-all"
               />
             </div>
             <div className="flex gap-2">
-              <Button type="submit" size="lg">
+              <Button type="submit" size="md" className="px-6 py-2.5">
                 Search
               </Button>
               <Button
                 type="button"
                 variant="outline"
-                size="lg"
-                className="border-white/25 bg-white/10 text-white hover:bg-white/20 hover:text-white hover:border-white/40 dark:border-white/25 dark:bg-white/10 dark:text-white dark:hover:bg-white/20"
+                size="md"
+                className="px-4 py-2.5"
                 onClick={() => setShowFilters((prev) => !prev)}
                 leftIcon={<SlidersHorizontal className="h-4 w-4" />}
               >
@@ -155,7 +158,7 @@ export function HomePage() {
 
           {/* Category Filter Pills */}
           <div
-            className="mt-5 flex flex-wrap items-center gap-2"
+            className="mt-4 flex flex-wrap items-center gap-2"
             role="group"
             aria-label="Categories"
           >
@@ -169,10 +172,10 @@ export function HomePage() {
                     setCategory(cat.value);
                     setPage(1);
                   }}
-                  className={`rounded-full px-4 py-1.5 text-xs font-semibold tracking-wide transition-all duration-150 ${
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-wide transition-all duration-150 ${
                     active
-                      ? 'bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 text-white shadow-md shadow-indigo-500/30'
-                      : 'glass-dark text-indigo-100 hover:bg-white/20 hover:text-white'
+                      ? 'bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 text-white shadow-md shadow-indigo-500/25'
+                      : 'border border-slate-200/90 bg-white/80 text-slate-700 hover:border-indigo-300 hover:bg-white hover:text-indigo-700 dark:border-white/15 dark:bg-white/10 dark:text-indigo-100 dark:hover:bg-white/20 dark:hover:text-white'
                   }`}
                 >
                   {cat.label}
@@ -182,76 +185,66 @@ export function HomePage() {
           </div>
 
           {showFilters && (
-            <div className="mt-5 grid grid-cols-1 gap-4 rounded-2xl glass-dark p-4 sm:grid-cols-2 lg:grid-cols-5">
-              <div className="[&_label]:text-indigo-100">
-                <Input
-                  label="Venue"
-                  placeholder="e.g. Arena, Hall..."
-                  value={venue}
-                  onChange={(e) => {
-                    setVenue(e.target.value);
-                    setPage(1);
-                  }}
-                />
-              </div>
-              <div className="[&_label]:text-indigo-100">
-                <Input
-                  label="Min Price ($)"
-                  type="number"
-                  min="0"
-                  step="1"
-                  placeholder="0"
-                  value={minPrice}
-                  onChange={(e) => {
-                    setMinPrice(e.target.value);
-                    setPage(1);
-                  }}
-                />
-              </div>
-              <div className="[&_label]:text-indigo-100">
-                <Input
-                  label="Max Price ($)"
-                  type="number"
-                  min="0"
-                  step="1"
-                  placeholder="500"
-                  value={maxPrice}
-                  onChange={(e) => {
-                    setMaxPrice(e.target.value);
-                    setPage(1);
-                  }}
-                />
-              </div>
-              <div className="[&_label]:text-indigo-100">
-                <Input
-                  label="From Date"
-                  type="date"
-                  value={startDate}
-                  onChange={(e) => {
-                    setStartDate(e.target.value);
-                    setPage(1);
-                  }}
-                />
-              </div>
-              <div className="[&_label]:text-indigo-100">
-                <Input
-                  label="To Date"
-                  type="date"
-                  value={endDate}
-                  onChange={(e) => {
-                    setEndDate(e.target.value);
-                    setPage(1);
-                  }}
-                />
-              </div>
+            <div className="mt-4 grid grid-cols-1 gap-4 rounded-2xl border border-white/80 bg-white/90 p-4 shadow-lg backdrop-blur-md dark:border-white/15 dark:bg-slate-900/85 sm:grid-cols-2 lg:grid-cols-5">
+              <Input
+                label="Venue"
+                placeholder="e.g. Arena, Hall..."
+                value={venue}
+                onChange={(e) => {
+                  setVenue(e.target.value);
+                  setPage(1);
+                }}
+              />
+              <Input
+                label="Min Price ($)"
+                type="number"
+                min="0"
+                step="1"
+                placeholder="0"
+                value={minPrice}
+                onChange={(e) => {
+                  setMinPrice(e.target.value);
+                  setPage(1);
+                }}
+              />
+              <Input
+                label="Max Price ($)"
+                type="number"
+                min="0"
+                step="1"
+                placeholder="500"
+                value={maxPrice}
+                onChange={(e) => {
+                  setMaxPrice(e.target.value);
+                  setPage(1);
+                }}
+              />
+              <Input
+                label="From Date"
+                type="date"
+                value={startDate}
+                onChange={(e) => {
+                  setStartDate(e.target.value);
+                  setPage(1);
+                }}
+              />
+              <Input
+                label="To Date"
+                type="date"
+                value={endDate}
+                onChange={(e) => {
+                  setEndDate(e.target.value);
+                  setPage(1);
+                }}
+              />
             </div>
           )}
         </div>
       </section>
 
       {/* Upcoming Events Listing */}
-      <section className="mx-auto max-w-7xl px-4 py-9 sm:px-6 lg:px-8">
-        <div className="mb-6 flex flex-col gap-4 border-b border-slate-200/70 pb-5 dark:border-slate-800 sm:flex-row sm:items-end sm:justify-between">
+      <section className="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-8">
+        <div className="mb-5 flex flex-col gap-3 border-b border-slate-200/70 pb-4 dark:border-slate-800 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white">
               {hasFilters ? 'Filtered Upcoming Events' : 'Upcoming Events'}

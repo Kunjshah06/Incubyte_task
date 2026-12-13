@@ -157,32 +157,32 @@ export function SeatSelectionPage() {
       </div>
 
       {/* Hero Event Strip */}
-      <div className="mt-4 overflow-hidden rounded-2xl border border-white/20 hero-aurora p-6 text-white shadow-lg">
+      <div className="mt-4 overflow-hidden rounded-2xl border border-indigo-100/90 hero-surface p-6 text-slate-900 shadow-lg dark:border-white/15 dark:text-white">
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full glass-dark px-3 py-0.5 font-mono text-[11px] uppercase tracking-widest text-indigo-200">
-              <Sparkles className="h-3 w-3 text-fuchsia-300" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200/80 bg-white/80 px-3 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-widest text-indigo-700 dark:border-white/15 dark:bg-white/10 dark:text-indigo-200">
+              <Sparkles className="h-3 w-3 text-fuchsia-600 dark:text-fuchsia-300" />
               Interactive Seat Selection
             </span>
             <h1 className="mt-2 font-display text-2xl font-bold tracking-tight sm:text-3xl">
               {event.name}
             </h1>
-            <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-indigo-100/90">
+            <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-slate-600 dark:text-indigo-100/90">
               <span className="inline-flex items-center gap-1.5">
-                <Calendar className="h-4 w-4 text-cyan-300" />
+                <Calendar className="h-4 w-4 text-indigo-600 dark:text-cyan-300" />
                 {formatEventDateTime(event.dateTime)}
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-4 w-4 text-fuchsia-300" />
+                <MapPin className="h-4 w-4 text-fuchsia-600 dark:text-fuchsia-300" />
                 {event.venue}
               </span>
             </div>
           </div>
-          <div className="rounded-xl glass-dark px-4 py-3 text-left md:text-right">
-            <span className="block font-mono text-[10px] uppercase tracking-wider text-indigo-200">
+          <div className="rounded-xl border border-indigo-200/80 bg-white/85 px-4 py-3 text-left shadow-sm backdrop-blur-sm dark:border-white/15 dark:bg-white/10 md:text-right">
+            <span className="block font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-indigo-200">
               Ticket Price
             </span>
-            <span className="font-display text-2xl font-bold tabular-nums">
+            <span className="font-display text-2xl font-bold text-slate-900 dark:text-white tabular-nums">
               {formatCurrency(event.ticketPrice)}
             </span>
           </div>
