@@ -68,7 +68,6 @@ export function SeatSelectionPage() {
     return map;
   }, [sections]);
 
-  // Prune any selected seat that became occupied after an inventory refresh
   useEffect(() => {
     setSelectedIds((prev) =>
       prev.filter((seatId) => seatLookup.get(seatId)?.status === 'AVAILABLE'),
@@ -107,7 +106,7 @@ export function SeatSelectionPage() {
         </Alert>
         <Link
           to="/"
-          className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 hover:text-indigo-700"
+          className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to upcoming events
@@ -133,11 +132,10 @@ export function SeatSelectionPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      {/* Top Breadcrumb & Event Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <Link
           to={`/events/${event.id}`}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-indigo-600 transition-colors"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-300 transition-colors"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to event details
@@ -203,7 +201,7 @@ export function SeatSelectionPage() {
             </span>
             <Link
               to="/my-bookings"
-              className="inline-flex items-center gap-1 font-semibold text-emerald-900 underline"
+              className="inline-flex items-center gap-1 font-semibold underline"
             >
               <CheckCircle2 className="h-4 w-4" />
               View My Bookings
@@ -227,14 +225,13 @@ export function SeatSelectionPage() {
         {/* Interactive Seat Map Canvas */}
         <div className="lg:col-span-2">
           <Card className="p-5 sm:p-7">
-            {/* Legend */}
             <div
-              className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/70 pb-4"
+              className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/70 pb-4 dark:border-slate-800"
               aria-label="Seat status legend"
             >
-              <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-slate-700">
+              <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-slate-700 dark:text-slate-300">
                 <span className="inline-flex items-center gap-2">
-                  <span className="h-4 w-4 rounded-md border-2 border-emerald-500 bg-emerald-500/15" />
+                  <span className="h-4 w-4 rounded-md border-2 border-emerald-500 bg-emerald-500/15 dark:bg-emerald-500/25" />
                   Available
                 </span>
                 <span className="inline-flex items-center gap-2">
@@ -246,16 +243,15 @@ export function SeatSelectionPage() {
                   Selected
                 </span>
                 <span className="inline-flex items-center gap-2">
-                  <span className="h-4 w-4 rounded-md border border-rose-300 bg-rose-100" />
+                  <span className="h-4 w-4 rounded-md border border-rose-300 bg-rose-100 dark:border-rose-500/30 dark:bg-rose-500/20" />
                   Occupied
                 </span>
               </div>
-              <span className="font-mono text-[11px] text-slate-400">
+              <span className="font-mono text-[11px] text-slate-400 dark:text-slate-500">
                 Click available seats to select
               </span>
             </div>
 
-            {/* Section Tabs for Large Venues */}
             {sections.length > 1 && (
               <div className="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="Venue sections">
                 {sections.map((section, idx) => {
@@ -270,7 +266,7 @@ export function SeatSelectionPage() {
                       className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition-all ${
                         active
                           ? 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm'
-                          : 'border border-slate-200 bg-slate-50 text-slate-600 hover:bg-indigo-50 hover:text-indigo-700'
+                          : 'border border-slate-200 bg-slate-50 text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
                       }`}
                     >
                       {section.name}{' '}
@@ -286,7 +282,7 @@ export function SeatSelectionPage() {
             {/* Stage / Screen Indicator */}
             <div className="mt-6 flex flex-col items-center">
               <div className="h-2.5 w-4/5 max-w-md rounded-full bg-gradient-to-r from-indigo-500 via-fuchsia-500 to-cyan-400 shadow-[0_6px_20px_rgba(99,102,241,0.35)]" />
-              <div className="mt-2 rounded-b-xl border border-t-0 border-indigo-100 bg-indigo-50/60 px-6 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-indigo-700">
+              <div className="mt-2 rounded-b-xl border border-t-0 border-indigo-100 bg-indigo-50/60 px-6 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-300">
                 {visual.stageLabel}
               </div>
             </div>
@@ -306,18 +302,20 @@ export function SeatSelectionPage() {
                       const isVip = seat.tier === 'VIP';
 
                       let seatStyle =
-                        'border-emerald-400 bg-emerald-500/15 text-emerald-800 hover:bg-emerald-500 hover:text-white hover:border-emerald-500 hover:scale-105';
+                        'border-emerald-400 bg-emerald-500/15 text-emerald-800 hover:bg-emerald-500 hover:text-white hover:border-emerald-500 hover:scale-105 dark:border-emerald-500/70 dark:bg-emerald-500/20 dark:text-emerald-300 dark:hover:bg-emerald-500 dark:hover:text-white';
 
                       if (isOccupied) {
                         seatStyle =
-                          'border-rose-200 bg-rose-100/80 text-rose-400 cursor-not-allowed opacity-75';
+                          'border-rose-200 bg-rose-100/80 text-rose-400 cursor-not-allowed opacity-75 dark:border-rose-500/25 dark:bg-rose-500/15 dark:text-rose-400/60';
                       } else if (isSelected) {
                         seatStyle = `bg-gradient-to-br from-indigo-600 to-purple-600 border-indigo-600 text-white shadow-md shadow-indigo-500/30 scale-105 ${
-                          isVip ? 'ring-2 ring-amber-400 ring-offset-1' : ''
+                          isVip
+                            ? 'ring-2 ring-amber-400 ring-offset-1 dark:ring-offset-slate-900'
+                            : ''
                         }`;
                       } else if (isVip) {
                         seatStyle =
-                          'border-amber-400 bg-amber-400/20 text-amber-900 hover:bg-amber-500 hover:text-white hover:border-amber-500 hover:scale-105';
+                          'border-amber-400 bg-amber-400/20 text-amber-900 hover:bg-amber-500 hover:text-white hover:border-amber-500 hover:scale-105 dark:border-amber-400/70 dark:bg-amber-400/20 dark:text-amber-300 dark:hover:bg-amber-500 dark:hover:text-slate-950';
                       }
 
                       return (
@@ -335,7 +333,7 @@ export function SeatSelectionPage() {
                           {seat.id}
                           {isVip && !isOccupied && !isSelected && (
                             <Crown
-                              className="absolute -right-1 -top-1.5 h-3 w-3 text-amber-600"
+                              className="absolute -right-1 -top-1.5 h-3 w-3 text-amber-500 dark:text-amber-300"
                               aria-hidden="true"
                             />
                           )}
@@ -345,7 +343,7 @@ export function SeatSelectionPage() {
 
                     return (
                       <div key={row.rowLabel} className="flex items-center justify-center gap-2">
-                        <span className="w-7 text-right font-mono text-xs font-bold text-slate-400">
+                        <span className="w-7 text-right font-mono text-xs font-bold text-slate-400 dark:text-slate-500">
                           {row.rowLabel}
                         </span>
                         <div className="flex items-center gap-1.5 sm:gap-2">
@@ -355,7 +353,7 @@ export function SeatSelectionPage() {
                         <div className="flex items-center gap-1.5 sm:gap-2">
                           {rightSeats.map(renderSeatButton)}
                         </div>
-                        <span className="w-7 text-left font-mono text-xs font-bold text-slate-400">
+                        <span className="w-7 text-left font-mono text-xs font-bold text-slate-400 dark:text-slate-500">
                           {row.rowLabel}
                         </span>
                       </div>
@@ -365,7 +363,7 @@ export function SeatSelectionPage() {
               </div>
             )}
 
-            <p className="mt-5 text-center text-xs text-slate-400">
+            <p className="mt-5 text-center text-xs text-slate-400 dark:text-slate-500">
               Seat map reflects live PostgreSQL availability ({event.availableSeats} open of{' '}
               {event.totalSeats} total). Front rows marked with a crown indicate prime stage-front
               VIP seating.
@@ -390,23 +388,25 @@ export function SeatSelectionPage() {
 
             <div className="p-6 space-y-5">
               {selectedIds.length === 0 ? (
-                <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 px-4 py-8 text-center">
+                <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 px-4 py-8 text-center dark:border-slate-700 dark:bg-slate-800/40">
                   <Ticket className="mx-auto h-7 w-7 text-indigo-400" aria-hidden="true" />
-                  <p className="mt-2 text-sm font-semibold text-slate-700">No seats selected yet</p>
-                  <p className="mt-1 text-xs text-slate-500">
+                  <p className="mt-2 text-sm font-semibold text-slate-700 dark:text-slate-200">
+                    No seats selected yet
+                  </p>
+                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                     Tap any green or gold seat on the map to build your reservation.
                   </p>
                 </div>
               ) : (
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                       Seat Breakdown
                     </span>
                     <button
                       type="button"
                       onClick={() => setSelectedIds([])}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-rose-600 hover:text-rose-700"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-rose-600 hover:text-rose-700 dark:text-rose-400"
                     >
                       <Trash2 className="h-3 w-3" />
                       Clear all
@@ -420,18 +420,18 @@ export function SeatSelectionPage() {
                       return (
                         <li
                           key={seatId}
-                          className="flex items-center justify-between rounded-xl border border-indigo-100 bg-indigo-50/40 px-3 py-2 text-sm"
+                          className="flex items-center justify-between rounded-xl border border-indigo-100 bg-indigo-50/40 px-3 py-2 text-sm dark:border-indigo-500/25 dark:bg-indigo-500/10"
                         >
                           <div className="flex items-center gap-2">
                             <span className="rounded-lg bg-gradient-to-br from-indigo-600 to-purple-600 px-2 py-0.5 font-mono text-xs font-bold text-white">
                               {seatId}
                             </span>
-                            <span className="text-xs font-medium text-slate-600">
+                            <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
                               {isVip ? 'VIP Front Row' : 'Standard Seat'}
                             </span>
                           </div>
                           <div className="flex items-center gap-2">
-                            <span className="font-mono text-xs font-semibold text-slate-800 tabular-nums">
+                            <span className="font-mono text-xs font-semibold text-slate-800 dark:text-slate-200 tabular-nums">
                               {formatCurrency(event.ticketPrice)}
                             </span>
                             <button
@@ -440,7 +440,7 @@ export function SeatSelectionPage() {
                               onClick={() =>
                                 setSelectedIds((prev) => prev.filter((item) => item !== seatId))
                               }
-                              className="rounded p-0.5 text-slate-400 hover:text-rose-600"
+                              className="rounded p-0.5 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400"
                             >
                               ×
                             </button>
@@ -452,22 +452,22 @@ export function SeatSelectionPage() {
                 </div>
               )}
 
-              <div className="space-y-2 rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4 text-sm">
-                <div className="flex justify-between text-slate-600">
+              <div className="space-y-2 rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4 text-sm dark:border-slate-800 dark:bg-slate-800/60">
+                <div className="flex justify-between text-slate-600 dark:text-slate-300">
                   <span>Selected seats</span>
-                  <span className="font-mono font-semibold text-slate-900 tabular-nums">
+                  <span className="font-mono font-semibold text-slate-900 dark:text-white tabular-nums">
                     {selectedIds.length}
                   </span>
                 </div>
-                <div className="flex justify-between text-slate-600">
+                <div className="flex justify-between text-slate-600 dark:text-slate-300">
                   <span>Price per ticket</span>
                   <span className="font-mono tabular-nums">
                     {formatCurrency(event.ticketPrice)}
                   </span>
                 </div>
-                <div className="flex justify-between border-t border-slate-200 pt-2.5 font-bold text-slate-900">
+                <div className="flex justify-between border-t border-slate-200 pt-2.5 font-bold text-slate-900 dark:border-slate-700 dark:text-white">
                   <span>Total Amount</span>
-                  <span className="font-display text-xl text-indigo-700 tabular-nums">
+                  <span className="font-display text-xl text-indigo-700 dark:text-indigo-300 tabular-nums">
                     {formatCurrency(totalAmount)}
                   </span>
                 </div>

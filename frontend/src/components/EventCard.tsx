@@ -22,7 +22,7 @@ export function EventCard({ event }: { event: EventItem }) {
 
   return (
     <article
-      className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/80 bg-white/85 backdrop-blur-md shadow-[0_8px_24px_rgba(15,23,42,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-indigo-200/80 hover:shadow-xl ${visual.glowTint}`}
+      className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/80 bg-white/85 backdrop-blur-md shadow-[0_8px_24px_rgba(15,23,42,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-indigo-200/80 hover:shadow-xl dark:border-white/10 dark:bg-slate-900/75 dark:shadow-[0_12px_32px_rgba(0,0,0,0.45)] dark:hover:border-indigo-400/40 ${visual.glowTint}`}
     >
       {/* Multi-stop Category Gradient Accent */}
       <div className={`h-1.5 w-full ${visual.gradientBar}`} aria-hidden="true" />
@@ -31,11 +31,11 @@ export function EventCard({ event }: { event: EventItem }) {
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
             {/* Calendar Stub */}
-            <div className="flex h-13 w-12 shrink-0 flex-col items-center justify-center rounded-xl border border-indigo-100 bg-gradient-to-b from-indigo-50/90 to-white px-2 py-1.5 text-center shadow-sm">
-              <span className="font-mono text-[10px] font-bold tracking-wider text-indigo-600">
+            <div className="flex h-13 w-12 shrink-0 flex-col items-center justify-center rounded-xl border border-indigo-100 bg-gradient-to-b from-indigo-50/90 to-white px-2 py-1.5 text-center shadow-sm dark:border-indigo-400/20 dark:from-indigo-500/20 dark:to-slate-900">
+              <span className="font-mono text-[10px] font-bold tracking-wider text-indigo-600 dark:text-indigo-300">
                 {month}
               </span>
-              <span className="font-display text-lg font-bold leading-none text-slate-900 tabular-nums">
+              <span className="font-display text-lg font-bold leading-none text-slate-900 dark:text-white tabular-nums">
                 {day}
               </span>
             </div>
@@ -47,7 +47,9 @@ export function EventCard({ event }: { event: EventItem }) {
                 <CategoryIcon className="h-3 w-3" aria-hidden="true" />
                 {event.category}
               </span>
-              <p className="font-mono text-[11px] font-medium text-slate-400">{event.eventCode}</p>
+              <p className="font-mono text-[11px] font-medium text-slate-400 dark:text-slate-500">
+                {event.eventCode}
+              </p>
             </div>
           </div>
 
@@ -67,37 +69,43 @@ export function EventCard({ event }: { event: EventItem }) {
         </div>
 
         <Link to={`/events/${event.id}`} className="mt-4 block">
-          <h3 className="font-display text-xl font-bold leading-snug text-slate-900 transition-colors group-hover:text-indigo-600">
+          <h3 className="font-display text-xl font-bold leading-snug text-slate-900 dark:text-white transition-colors group-hover:text-indigo-600 dark:group-hover:text-indigo-300">
             {event.name}
           </h3>
         </Link>
 
         {event.description && (
-          <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-600">
+          <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
             {event.description}
           </p>
         )}
 
-        <dl className="mt-4 space-y-2 text-xs font-medium text-slate-600">
+        <dl className="mt-4 space-y-2 text-xs font-medium text-slate-600 dark:text-slate-300">
           <div className="flex items-center gap-2">
-            <Calendar className="h-3.5 w-3.5 shrink-0 text-indigo-500" aria-hidden="true" />
+            <Calendar
+              className="h-3.5 w-3.5 shrink-0 text-indigo-500 dark:text-indigo-400"
+              aria-hidden="true"
+            />
             <dd>{formatEventDateTime(event.dateTime)}</dd>
           </div>
           <div className="flex items-center gap-2">
-            <MapPin className="h-3.5 w-3.5 shrink-0 text-fuchsia-500" aria-hidden="true" />
+            <MapPin
+              className="h-3.5 w-3.5 shrink-0 text-fuchsia-500 dark:text-fuchsia-400"
+              aria-hidden="true"
+            />
             <dd className="truncate">{event.venue}</dd>
           </div>
         </dl>
 
         {/* Availability Meter */}
         <div className="mt-auto pt-4">
-          <div className="flex items-center justify-between text-[11px] text-slate-500">
+          <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
             <span>Availability</span>
             <span className="font-mono tabular-nums">
               {event.availableSeats}/{event.totalSeats}
             </span>
           </div>
-          <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+          <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
             <div
               className={`h-full rounded-full transition-all duration-300 ${
                 soldOut
@@ -114,18 +122,18 @@ export function EventCard({ event }: { event: EventItem }) {
 
       {/* Subtle Perforated Ticket Divider */}
       <div className="relative flex items-center" aria-hidden="true">
-        <span className="-ml-2.5 h-5 w-5 rounded-full border border-slate-200/70 bg-canvas" />
-        <div className="flex-1 border-t border-dashed border-slate-200" />
-        <span className="-mr-2.5 h-5 w-5 rounded-full border border-slate-200/70 bg-canvas" />
+        <span className="-ml-2.5 h-5 w-5 rounded-full border border-slate-200/70 bg-canvas dark:border-white/10 dark:bg-[#070B19]" />
+        <div className="flex-1 border-t border-dashed border-slate-200 dark:border-slate-700/80" />
+        <span className="-mr-2.5 h-5 w-5 rounded-full border border-slate-200/70 bg-canvas dark:border-white/10 dark:bg-[#070B19]" />
       </div>
 
       {/* Footer CTA */}
-      <div className="flex items-center justify-between bg-gradient-to-r from-slate-50/70 to-indigo-50/40 px-5 py-3.5">
+      <div className="flex items-center justify-between bg-gradient-to-r from-slate-50/70 to-indigo-50/40 px-5 py-3.5 dark:from-slate-900/90 dark:to-indigo-950/50">
         <div>
-          <span className="block font-mono text-[10px] uppercase tracking-wider text-slate-400">
+          <span className="block font-mono text-[10px] uppercase tracking-wider text-slate-400 dark:text-slate-500">
             Per Ticket
           </span>
-          <p className="font-display text-lg font-bold text-slate-900 tabular-nums">
+          <p className="font-display text-lg font-bold text-slate-900 dark:text-white tabular-nums">
             {formatCurrency(event.ticketPrice)}
           </p>
         </div>

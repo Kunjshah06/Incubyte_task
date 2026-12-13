@@ -7,7 +7,7 @@ All test suites were executed against real PostgreSQL 16.6 databases (`event_boo
 | Suite | Tooling | Files | Passed | Failed | Duration |
 | :--- | :--- | ---: | ---: | ---: | ---: |
 | Backend Unit, Integration & Concurrency | Vitest + Supertest + PostgreSQL | 6 | 41 | 0 | 26.12s |
-| Frontend Component & Flow Tests | Vitest + React Testing Library | 4 | 13 | 0 | 10.73s |
+| Frontend Component & Flow Tests | Vitest + React Testing Library | 5 | 15 | 0 | 16.18s |
 | Full-Stack End-to-End (17 Scenarios) | Playwright + Chrome + Live Stack | 1 | 1 | 0 | 38.5s |
 
 ## 2. Backend Test Suite (`npm --prefix backend run test:coverage`)
@@ -34,11 +34,12 @@ All test suites were executed against real PostgreSQL 16.6 databases (`event_boo
   - `src/test/HomePage.test.tsx` — 3 passed (loading skeleton -> event cards, sold-out disabled Book button, search/category query execution, API error alert)
   - `src/test/BookingFlows.test.tsx` — 4 passed (disabled booking when unauthenticated, disabled booking when sold out, Event Details → SeatSelectionPage interactive seat toggling/disabled occupied seats/dynamic total/confirmation, My Bookings history & cancellation confirmation dialog)
   - `src/test/AdminRouteAndDashboard.test.tsx` — 3 passed (unauthenticated redirect to login, regular USER blocked with Access Restricted, ADMIN stats & event table rendering)
+  - `src/test/ThemeToggle.test.tsx` — 2 passed (light/dark toggle, `html.dark` class updates, `localStorage` persistence & mount restoration)
 - **V8 Coverage**:
-  - Statements: **71.53%**
-  - Branches: **70.33%**
-  - Functions: **47.58%**
-  - Lines: **71.53%**
+  - Statements: **74.62%**
+  - Branches: **70.40%**
+  - Functions: **47.40%**
+  - Lines: **74.62%**
 
 ## 4. End-to-End Playwright Verification (`npm run test:e2e`)
 

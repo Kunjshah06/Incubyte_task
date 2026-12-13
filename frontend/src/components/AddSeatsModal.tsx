@@ -71,15 +71,15 @@ export function AddSeatsModal({
       <form onSubmit={handleSubmit(handleFormSubmit)} className="space-y-4">
         {errorMessage && <Alert tone="error">{errorMessage}</Alert>}
 
-        <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm space-y-1">
-          <div className="flex justify-between text-slate-600">
+        <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm space-y-1 dark:border-slate-700 dark:bg-slate-800/70">
+          <div className="flex justify-between text-slate-600 dark:text-slate-300">
             <span>Current available / total</span>
-            <span className="font-semibold text-slate-900 tabular-nums">
+            <span className="font-semibold text-slate-900 dark:text-white tabular-nums">
               {event.availableSeats} / {event.totalSeats}
             </span>
           </div>
           {additionalSeats > 0 && Number.isInteger(additionalSeats) && (
-            <div className="flex justify-between text-brand-700">
+            <div className="flex justify-between text-indigo-700 dark:text-indigo-300">
               <span>After adding {additionalSeats} seats</span>
               <span className="font-semibold tabular-nums">
                 {event.availableSeats + additionalSeats} / {event.totalSeats + additionalSeats}

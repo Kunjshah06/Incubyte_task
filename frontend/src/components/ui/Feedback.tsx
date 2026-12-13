@@ -15,14 +15,14 @@ export function EmptyState({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
+    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white/80 px-6 py-14 text-center dark:border-slate-700 dark:bg-slate-900/60">
       {icon && (
-        <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-500">
+        <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-indigo-50 text-indigo-500 dark:bg-indigo-500/15 dark:text-indigo-300">
           {icon}
         </div>
       )}
-      <h3 className="text-base font-semibold text-slate-900">{title}</h3>
-      <p className="mt-1 max-w-md text-sm text-slate-500">{description}</p>
+      <h3 className="font-display text-base font-bold text-slate-900 dark:text-white">{title}</h3>
+      <p className="mt-1 max-w-md text-sm text-slate-500 dark:text-slate-400">{description}</p>
       {action && <div className="mt-5">{action}</div>}
     </div>
   );
@@ -30,8 +30,11 @@ export function EmptyState({
 
 export function LoadingScreen({ label = 'Loading...' }: { label?: string }) {
   return (
-    <div className="flex min-h-[260px] flex-col items-center justify-center gap-3 text-slate-500">
-      <Loader2 className="h-7 w-7 animate-spin text-brand-600" aria-hidden="true" />
+    <div className="flex min-h-[260px] flex-col items-center justify-center gap-3 text-slate-500 dark:text-slate-400">
+      <Loader2
+        className="h-7 w-7 animate-spin text-indigo-600 dark:text-indigo-400"
+        aria-hidden="true"
+      />
       <p className="text-sm font-medium">{label}</p>
     </div>
   );
@@ -47,11 +50,14 @@ export function Pagination({
   if (pagination.totalPages <= 1) return null;
 
   return (
-    <div className="flex items-center justify-between border-t border-slate-200 pt-5">
-      <p className="text-sm text-slate-500 tabular-nums">
-        Page <span className="font-medium text-slate-900">{pagination.page}</span> of{' '}
-        <span className="font-medium text-slate-900">{pagination.totalPages}</span> (
-        {pagination.total} total)
+    <div className="flex items-center justify-between border-t border-slate-200/80 pt-5 dark:border-slate-800">
+      <p className="text-sm text-slate-500 dark:text-slate-400 tabular-nums">
+        Page <span className="font-semibold text-slate-900 dark:text-white">{pagination.page}</span>{' '}
+        of{' '}
+        <span className="font-semibold text-slate-900 dark:text-white">
+          {pagination.totalPages}
+        </span>{' '}
+        ({pagination.total} total)
       </p>
       <div className="flex items-center gap-2">
         <Button

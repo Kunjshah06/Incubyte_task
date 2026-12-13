@@ -15,10 +15,15 @@ test.describe('Full-Stack Event Ticket Booking End-to-End Workflows', () => {
     const otherEmail = `e2e.other.${suffix}@example.com`;
     const password = 'UserPassword123!';
 
-    // 1. Verify seeded discovery & responsive mobile navbar
+    // 1. Verify seeded discovery, dark/light theme toggle & responsive mobile navbar
     await page.goto('/');
     await expect(page.getByRole('heading', { name: 'Upcoming Events', exact: true })).toBeVisible();
     await expect(page.getByText('Aurora Synthwave Live Tour')).toBeVisible();
+
+    await page.getByRole('button', { name: /switch to dark mode/i }).first().click();
+    await expect(page.locator('html')).toHaveClass(/dark/);
+    await page.getByRole('button', { name: /switch to light mode/i }).first().click();
+    await expect(page.locator('html')).not.toHaveClass(/dark/);
 
     await page.setViewportSize({ width: 390, height: 844 });
     await expect(page.getByLabel('Open navigation menu')).toBeVisible();

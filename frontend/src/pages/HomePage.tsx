@@ -144,7 +144,7 @@ export function HomePage() {
                 type="button"
                 variant="outline"
                 size="lg"
-                className="border-white/25 bg-white/10 text-white hover:bg-white/20 hover:text-white hover:border-white/40"
+                className="border-white/25 bg-white/10 text-white hover:bg-white/20 hover:text-white hover:border-white/40 dark:border-white/25 dark:bg-white/10 dark:text-white dark:hover:bg-white/20"
                 onClick={() => setShowFilters((prev) => !prev)}
                 leftIcon={<SlidersHorizontal className="h-4 w-4" />}
               >
@@ -182,7 +182,7 @@ export function HomePage() {
           </div>
 
           {showFilters && (
-            <div className="mt-5 grid grid-cols-1 gap-4 rounded-2xl glass-dark p-4 text-slate-900 sm:grid-cols-2 lg:grid-cols-5">
+            <div className="mt-5 grid grid-cols-1 gap-4 rounded-2xl glass-dark p-4 sm:grid-cols-2 lg:grid-cols-5">
               <div className="[&_label]:text-indigo-100">
                 <Input
                   label="Venue"
@@ -251,13 +251,13 @@ export function HomePage() {
 
       {/* Upcoming Events Listing */}
       <section className="mx-auto max-w-7xl px-4 py-9 sm:px-6 lg:px-8">
-        <div className="mb-6 flex flex-col gap-4 border-b border-slate-200/70 pb-5 sm:flex-row sm:items-end sm:justify-between">
+        <div className="mb-6 flex flex-col gap-4 border-b border-slate-200/70 pb-5 dark:border-slate-800 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 className="font-display text-2xl font-bold text-slate-900">
+            <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white">
               {hasFilters ? 'Filtered Upcoming Events' : 'Upcoming Events'}
             </h2>
             {data && (
-              <p className="mt-0.5 font-mono text-xs text-slate-500 tabular-nums">
+              <p className="mt-0.5 font-mono text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                 Showing {data.events.length} of {data.pagination.total} upcoming events
               </p>
             )}
@@ -308,13 +308,13 @@ export function HomePage() {
             {Array.from({ length: 6 }).map((_, i) => (
               <div
                 key={i}
-                className="h-80 animate-pulse rounded-2xl border border-white/80 bg-white/75 p-5 shadow-sm"
+                className="h-80 animate-pulse rounded-2xl border border-white/80 bg-white/75 p-5 shadow-sm dark:border-white/10 dark:bg-slate-900/75"
               >
-                <div className="h-10 w-24 rounded-xl bg-indigo-100/70" />
-                <div className="mt-4 h-6 w-3/4 rounded-lg bg-slate-200/80" />
-                <div className="mt-2 h-4 w-full rounded bg-slate-100" />
-                <div className="mt-6 h-4 w-1/2 rounded bg-slate-100" />
-                <div className="mt-14 h-9 w-full rounded-xl bg-indigo-100/70" />
+                <div className="h-10 w-24 rounded-xl bg-indigo-100/70 dark:bg-slate-800" />
+                <div className="mt-4 h-6 w-3/4 rounded-lg bg-slate-200/80 dark:bg-slate-800" />
+                <div className="mt-2 h-4 w-full rounded bg-slate-100 dark:bg-slate-800/70" />
+                <div className="mt-6 h-4 w-1/2 rounded bg-slate-100 dark:bg-slate-800/70" />
+                <div className="mt-14 h-9 w-full rounded-xl bg-indigo-100/70 dark:bg-slate-800" />
               </div>
             ))}
           </div>

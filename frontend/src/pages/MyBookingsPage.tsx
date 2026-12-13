@@ -58,15 +58,15 @@ export function MyBookingsPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="flex flex-col gap-4 border-b border-slate-200/70 pb-6 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-4 border-b border-slate-200/70 pb-6 dark:border-slate-800 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-indigo-600">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
             Reservation Passbook
           </p>
-          <h1 className="mt-1 font-display text-3xl font-extrabold tracking-tight text-slate-900">
+          <h1 className="mt-1 font-display text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
             My Bookings
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
             Review your confirmed passes, historical totals, and cancellation status.
           </p>
         </div>
@@ -129,13 +129,13 @@ export function MyBookingsPage() {
             return (
               <div
                 key={booking.id}
-                className={`relative flex flex-col overflow-hidden rounded-2xl border border-white/80 bg-white/85 backdrop-blur-md shadow-[0_8px_24px_rgba(15,23,42,0.05)] sm:flex-row ${
+                className={`relative flex flex-col overflow-hidden rounded-2xl border border-white/80 bg-white/85 backdrop-blur-md shadow-[0_8px_24px_rgba(15,23,42,0.05)] dark:border-white/10 dark:bg-slate-900/75 dark:shadow-[0_12px_32px_rgba(0,0,0,0.45)] sm:flex-row ${
                   !isConfirmed ? 'opacity-80' : ''
                 }`}
               >
                 <div
                   className={`h-1.5 w-full sm:h-auto sm:w-2 ${
-                    isConfirmed ? visual.gradientBar : 'bg-slate-300'
+                    isConfirmed ? visual.gradientBar : 'bg-slate-300 dark:bg-slate-700'
                   }`}
                   aria-hidden="true"
                 />
@@ -148,34 +148,38 @@ export function MyBookingsPage() {
                     >
                       {booking.event.category}
                     </span>
-                    <span className="font-mono text-xs text-slate-400">ID: {booking.id}</span>
+                    <span className="font-mono text-xs text-slate-400 dark:text-slate-500">
+                      ID: {booking.id}
+                    </span>
                   </div>
 
                   <Link
                     to={`/events/${booking.event.id}`}
-                    className="mt-2.5 block font-display text-xl font-bold text-slate-900 hover:text-indigo-600 transition-colors"
+                    className="mt-2.5 block font-display text-xl font-bold text-slate-900 hover:text-indigo-600 dark:text-white dark:hover:text-indigo-300 transition-colors"
                   >
                     {booking.event.name}
                   </Link>
 
-                  <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-slate-600">
+                  <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-slate-600 dark:text-slate-300">
                     <span className="inline-flex items-center gap-1.5">
-                      <Calendar className="h-4 w-4 text-indigo-500" />
+                      <Calendar className="h-4 w-4 text-indigo-500 dark:text-indigo-400" />
                       {formatEventDateTime(booking.event.dateTime)}
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <MapPin className="h-4 w-4 text-fuchsia-500" />
+                      <MapPin className="h-4 w-4 text-fuchsia-500 dark:text-fuchsia-400" />
                       {booking.event.venue}
                     </span>
                   </div>
 
                   {seatLabels.length > 0 && (
                     <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                      <span className="text-xs font-medium text-slate-500">Seats:</span>
+                      <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                        Seats:
+                      </span>
                       {seatLabels.map((seat) => (
                         <span
                           key={seat}
-                          className="rounded-lg bg-indigo-50 px-2 py-0.5 font-mono text-xs font-semibold text-indigo-700 border border-indigo-200/70"
+                          className="rounded-lg bg-indigo-50 px-2 py-0.5 font-mono text-xs font-semibold text-indigo-700 border border-indigo-200/70 dark:bg-indigo-500/20 dark:text-indigo-300 dark:border-indigo-400/30"
                         >
                           {seat}
                         </span>
@@ -183,10 +187,10 @@ export function MyBookingsPage() {
                     </div>
                   )}
 
-                  <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1 border-t border-slate-100 pt-3 font-mono text-[11px] text-slate-500">
+                  <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1 border-t border-slate-100 pt-3 font-mono text-[11px] text-slate-500 dark:border-slate-800 dark:text-slate-400">
                     <span>Booked on {formatEventDateTime(booking.bookedAt)}</span>
                     {booking.cancelledAt && (
-                      <span className="text-rose-700">
+                      <span className="text-rose-700 dark:text-rose-400">
                         Cancelled on {formatEventDateTime(booking.cancelledAt)}
                       </span>
                     )}
@@ -194,16 +198,16 @@ export function MyBookingsPage() {
                 </div>
 
                 <div
-                  className="hidden w-0 border-l-2 border-dashed border-slate-200 sm:block"
+                  className="hidden w-0 border-l-2 border-dashed border-slate-200 dark:border-slate-700/80 sm:block"
                   aria-hidden="true"
                 />
 
-                <div className="flex flex-row items-center justify-between gap-3 border-t border-dashed border-slate-200 bg-gradient-to-br from-slate-50/80 to-indigo-50/40 px-5 py-4 sm:w-52 sm:flex-col sm:items-end sm:justify-center sm:border-t-0 sm:px-6">
+                <div className="flex flex-row items-center justify-between gap-3 border-t border-dashed border-slate-200 bg-gradient-to-br from-slate-50/80 to-indigo-50/40 px-5 py-4 dark:border-slate-700/80 dark:from-slate-900/90 dark:to-indigo-950/50 sm:w-52 sm:flex-col sm:items-end sm:justify-center sm:border-t-0 sm:px-6">
                   <div className="text-left sm:text-right">
-                    <p className="font-mono text-xs text-slate-500">
+                    <p className="font-mono text-xs text-slate-500 dark:text-slate-400">
                       {booking.tickets} {booking.tickets === 1 ? 'ticket' : 'tickets'}
                     </p>
-                    <p className="font-display text-2xl font-bold text-slate-900 tabular-nums">
+                    <p className="font-display text-2xl font-bold text-slate-900 dark:text-white tabular-nums">
                       {formatCurrency(booking.totalPrice)}
                     </p>
                   </div>
@@ -212,14 +216,14 @@ export function MyBookingsPage() {
                     <Button
                       variant="outline"
                       size="sm"
-                      className="border-rose-200 text-rose-700 hover:bg-rose-50 hover:border-rose-300 hover:text-rose-800"
+                      className="border-rose-200 text-rose-700 hover:bg-rose-50 hover:border-rose-300 hover:text-rose-800 dark:border-rose-500/30 dark:text-rose-300 dark:hover:bg-rose-500/15"
                       leftIcon={<XCircle className="h-4 w-4" />}
                       onClick={() => setSelectedToCancel(booking)}
                     >
                       Cancel Booking
                     </Button>
                   ) : isConfirmed && eventStarted ? (
-                    <span className="text-right text-xs font-medium text-slate-400">
+                    <span className="text-right text-xs font-medium text-slate-400 dark:text-slate-500">
                       Event started — cancellation closed
                     </span>
                   ) : null}

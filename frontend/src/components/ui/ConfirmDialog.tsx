@@ -30,7 +30,7 @@ export function ConfirmDialog({
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={title} maxWidthClass="max-w-md">
       <div className="space-y-4">
-        <p className="text-sm text-slate-600">{description}</p>
+        <p className="text-sm text-slate-600 dark:text-slate-300">{description}</p>
         {details}
         <div className="flex justify-end gap-3 pt-2">
           <Button variant="outline" onClick={onClose} disabled={isLoading}>
