@@ -91,160 +91,159 @@ export function HomePage() {
   };
 
   return (
-    <div>
-      {/* Adaptive Light / Dark Gradient Hero */}
-      <section className="hero-surface border-b border-indigo-100/90 dark:border-indigo-950/60 transition-colors duration-300">
-        <div className="mx-auto max-w-7xl px-4 py-7 sm:px-6 sm:py-9 lg:px-8">
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200/80 bg-white/80 px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-indigo-700 shadow-sm backdrop-blur-sm dark:border-white/15 dark:bg-white/10 dark:text-cyan-200">
-              <Sparkles
-                className="h-3.5 w-3.5 text-fuchsia-600 dark:text-fuchsia-300"
-                aria-hidden="true"
-              />
-              Live Season • Interactive Seat Selection
+    <div className="mx-auto max-w-7xl px-4 pb-12 pt-6 sm:px-6 sm:pt-8 lg:px-8">
+      {/* Seamless Unified Hero & Search Area */}
+      <section className="pb-6">
+        <div className="max-w-3xl">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200/80 bg-white/85 px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-indigo-700 shadow-sm backdrop-blur-sm dark:border-indigo-400/25 dark:bg-indigo-500/10 dark:text-indigo-300">
+            <Sparkles
+              className="h-3.5 w-3.5 text-fuchsia-600 dark:text-fuchsia-400"
+              aria-hidden="true"
+            />
+            Live Season • Interactive Seat Selection
+          </span>
+          <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
+            Discover upcoming events and reserve your seats{' '}
+            <span className="bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 dark:from-indigo-400 dark:via-violet-400 dark:to-fuchsia-400 bg-clip-text text-transparent">
+              in seconds.
             </span>
-            <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
-              Discover upcoming events and reserve your seats{' '}
-              <span className="bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 dark:from-cyan-300 dark:via-indigo-200 dark:to-fuchsia-300 bg-clip-text text-transparent">
-                in seconds.
-              </span>
-            </h1>
-            <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-indigo-100/85 sm:text-base">
-              Browse concerts, tech summits, theatre premieres, and sporting finals with interactive
-              venue seat maps and atomic PostgreSQL reservations.
-            </p>
-          </div>
-
-          <form
-            onSubmit={handleSearchSubmit}
-            className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:items-center"
-          >
-            <div className="relative flex-1">
-              <Search
-                className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-indigo-300"
-                aria-hidden="true"
-              />
-              <input
-                type="search"
-                value={searchInput}
-                onChange={(e) => {
-                  setSearchInput(e.target.value);
-                  if (e.target.value === '') {
-                    setSubmittedSearch('');
-                    setPage(1);
-                  }
-                }}
-                placeholder="Search by event name, venue, or event code..."
-                aria-label="Search events"
-                className="w-full rounded-xl border border-slate-200/90 bg-white/95 py-2.5 pl-11 pr-4 text-sm text-slate-900 placeholder:text-slate-400 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-white/20 dark:bg-white/10 dark:text-white dark:placeholder:text-indigo-200/75 dark:backdrop-blur-md dark:focus:border-cyan-300 dark:focus:bg-white/15 dark:focus:ring-cyan-300/30 transition-all"
-              />
-            </div>
-            <div className="flex gap-2">
-              <Button type="submit" size="md" className="px-6 py-2.5">
-                Search
-              </Button>
-              <Button
-                type="button"
-                variant="outline"
-                size="md"
-                className="px-4 py-2.5"
-                onClick={() => setShowFilters((prev) => !prev)}
-                leftIcon={<SlidersHorizontal className="h-4 w-4" />}
-              >
-                Filters
-              </Button>
-            </div>
-          </form>
-
-          {/* Category Filter Pills */}
-          <div
-            className="mt-4 flex flex-wrap items-center gap-2"
-            role="group"
-            aria-label="Categories"
-          >
-            {CATEGORIES.map((cat) => {
-              const active = category === cat.value;
-              return (
-                <button
-                  key={cat.label}
-                  type="button"
-                  onClick={() => {
-                    setCategory(cat.value);
-                    setPage(1);
-                  }}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-wide transition-all duration-150 ${
-                    active
-                      ? 'bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 text-white shadow-md shadow-indigo-500/25'
-                      : 'border border-slate-200/90 bg-white/80 text-slate-700 hover:border-indigo-300 hover:bg-white hover:text-indigo-700 dark:border-white/15 dark:bg-white/10 dark:text-indigo-100 dark:hover:bg-white/20 dark:hover:text-white'
-                  }`}
-                >
-                  {cat.label}
-                </button>
-              );
-            })}
-          </div>
-
-          {showFilters && (
-            <div className="mt-4 grid grid-cols-1 gap-4 rounded-2xl border border-white/80 bg-white/90 p-4 shadow-lg backdrop-blur-md dark:border-white/15 dark:bg-slate-900/85 sm:grid-cols-2 lg:grid-cols-5">
-              <Input
-                label="Venue"
-                placeholder="e.g. Arena, Hall..."
-                value={venue}
-                onChange={(e) => {
-                  setVenue(e.target.value);
-                  setPage(1);
-                }}
-              />
-              <Input
-                label="Min Price ($)"
-                type="number"
-                min="0"
-                step="1"
-                placeholder="0"
-                value={minPrice}
-                onChange={(e) => {
-                  setMinPrice(e.target.value);
-                  setPage(1);
-                }}
-              />
-              <Input
-                label="Max Price ($)"
-                type="number"
-                min="0"
-                step="1"
-                placeholder="500"
-                value={maxPrice}
-                onChange={(e) => {
-                  setMaxPrice(e.target.value);
-                  setPage(1);
-                }}
-              />
-              <Input
-                label="From Date"
-                type="date"
-                value={startDate}
-                onChange={(e) => {
-                  setStartDate(e.target.value);
-                  setPage(1);
-                }}
-              />
-              <Input
-                label="To Date"
-                type="date"
-                value={endDate}
-                onChange={(e) => {
-                  setEndDate(e.target.value);
-                  setPage(1);
-                }}
-              />
-            </div>
-          )}
+          </h1>
+          <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
+            Browse concerts, tech summits, theatre premieres, and sporting finals with interactive
+            venue seat maps and atomic PostgreSQL reservations.
+          </p>
         </div>
+
+        {/* Glassmorphic Search Bar */}
+        <form
+          onSubmit={handleSearchSubmit}
+          className="mt-5 flex flex-col gap-2.5 rounded-2xl border border-slate-200/80 bg-white/80 p-2 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-slate-900/75 sm:flex-row sm:items-center"
+        >
+          <div className="relative flex-1">
+            <Search
+              className="pointer-events-none absolute left-3.5 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-indigo-300"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={searchInput}
+              onChange={(e) => {
+                setSearchInput(e.target.value);
+                if (e.target.value === '') {
+                  setSubmittedSearch('');
+                  setPage(1);
+                }
+              }}
+              placeholder="Search by event name, venue, or event code..."
+              aria-label="Search events"
+              className="w-full rounded-xl border border-transparent bg-transparent py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-300 focus:bg-white focus:outline-none dark:text-white dark:placeholder:text-slate-400 dark:focus:border-indigo-500/50 dark:focus:bg-slate-950/60 transition-all"
+            />
+          </div>
+          <div className="flex gap-2">
+            <Button type="submit" size="md" className="px-6 py-2.5">
+              Search
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="md"
+              className="px-4 py-2.5"
+              onClick={() => setShowFilters((prev) => !prev)}
+              leftIcon={<SlidersHorizontal className="h-4 w-4" />}
+            >
+              Filters
+            </Button>
+          </div>
+        </form>
+
+        {/* Category Filter Pills */}
+        <div
+          className="mt-4 flex flex-wrap items-center gap-2"
+          role="group"
+          aria-label="Categories"
+        >
+          {CATEGORIES.map((cat) => {
+            const active = category === cat.value;
+            return (
+              <button
+                key={cat.label}
+                type="button"
+                onClick={() => {
+                  setCategory(cat.value);
+                  setPage(1);
+                }}
+                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-wide transition-all duration-150 ${
+                  active
+                    ? 'bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 text-white shadow-md shadow-indigo-500/25'
+                    : 'border border-slate-200/80 bg-white/80 text-slate-700 hover:border-indigo-300 hover:bg-white hover:text-indigo-700 dark:border-white/10 dark:bg-slate-900/70 dark:text-slate-300 dark:hover:border-indigo-400/40 dark:hover:text-white'
+                }`}
+              >
+                {cat.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {showFilters && (
+          <div className="mt-4 grid grid-cols-1 gap-4 rounded-2xl border border-slate-200/80 bg-white/85 p-4 shadow-lg backdrop-blur-md dark:border-white/10 dark:bg-slate-900/85 sm:grid-cols-2 lg:grid-cols-5">
+            <Input
+              label="Venue"
+              placeholder="e.g. Arena, Hall..."
+              value={venue}
+              onChange={(e) => {
+                setVenue(e.target.value);
+                setPage(1);
+              }}
+            />
+            <Input
+              label="Min Price ($)"
+              type="number"
+              min="0"
+              step="1"
+              placeholder="0"
+              value={minPrice}
+              onChange={(e) => {
+                setMinPrice(e.target.value);
+                setPage(1);
+              }}
+            />
+            <Input
+              label="Max Price ($)"
+              type="number"
+              min="0"
+              step="1"
+              placeholder="500"
+              value={maxPrice}
+              onChange={(e) => {
+                setMaxPrice(e.target.value);
+                setPage(1);
+              }}
+            />
+            <Input
+              label="From Date"
+              type="date"
+              value={startDate}
+              onChange={(e) => {
+                setStartDate(e.target.value);
+                setPage(1);
+              }}
+            />
+            <Input
+              label="To Date"
+              type="date"
+              value={endDate}
+              onChange={(e) => {
+                setEndDate(e.target.value);
+                setPage(1);
+              }}
+            />
+          </div>
+        )}
       </section>
 
       {/* Upcoming Events Listing */}
-      <section className="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-8">
-        <div className="mb-5 flex flex-col gap-3 border-b border-slate-200/70 pb-4 dark:border-slate-800 sm:flex-row sm:items-end sm:justify-between">
+      <section className="pt-2">
+        <div className="mb-5 flex flex-col gap-3 border-b border-slate-200/70 pb-4 dark:border-white/10 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white">
               {hasFilters ? 'Filtered Upcoming Events' : 'Upcoming Events'}

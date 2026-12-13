@@ -163,13 +163,14 @@ export function EventDetailsPage() {
 
         {/* Sticky Seat-Selection Launch Pass */}
         <div className="lg:col-span-1">
-          <div className="sticky top-24 overflow-hidden rounded-2xl border border-white/80 bg-white/90 backdrop-blur-md shadow-[0_12px_32px_rgba(79,70,229,0.12)] dark:border-white/10 dark:bg-slate-900/85 dark:shadow-[0_16px_40px_rgba(0,0,0,0.5)]">
-            <div className="hero-surface border-b border-indigo-100/80 px-6 py-5 text-slate-900 dark:border-white/10 dark:text-white">
+          <div className="sticky top-24 overflow-hidden rounded-2xl border border-slate-200/80 bg-white/90 backdrop-blur-md shadow-[0_12px_32px_rgba(79,70,229,0.1)] dark:border-white/10 dark:bg-slate-900/85 dark:shadow-[0_16px_40px_rgba(0,0,0,0.5)]">
+            <div className={`h-1.5 w-full ${visual.gradientBar}`} aria-hidden="true" />
+            <div className="px-6 py-5 text-slate-900 dark:text-white">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-indigo-600 dark:text-cyan-200">
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-300">
                   Admit One • Live Seats
                 </span>
-                <span className="font-mono text-[11px] text-slate-500 dark:text-indigo-200">
+                <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
                   {event.eventCode}
                 </span>
               </div>
@@ -177,7 +178,7 @@ export function EventDetailsPage() {
                 <p className="font-display text-3xl font-bold tracking-tight tabular-nums">
                   {formatCurrency(event.ticketPrice)}
                 </p>
-                <span className="text-xs text-slate-500 dark:text-indigo-200">per ticket</span>
+                <span className="text-xs text-slate-500 dark:text-slate-400">per ticket</span>
               </div>
             </div>
 

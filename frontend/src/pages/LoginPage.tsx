@@ -54,13 +54,17 @@ export function LoginPage() {
 
   return (
     <div className="flex min-h-[calc(100vh-9rem)] items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md overflow-hidden rounded-2xl border border-white/80 bg-white/90 backdrop-blur-md shadow-[0_20px_50px_rgba(79,70,229,0.14)] dark:border-white/10 dark:bg-slate-900/85 dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
-        <div className="hero-surface border-b border-indigo-100/80 px-6 py-7 text-center text-slate-900 dark:border-white/10 dark:text-white">
+      <div className="w-full max-w-md overflow-hidden rounded-2xl border border-slate-200/80 bg-white/90 backdrop-blur-md shadow-[0_20px_50px_rgba(79,70,229,0.12)] dark:border-white/10 dark:bg-slate-900/85 dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+        <div
+          className="h-1.5 w-full bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600"
+          aria-hidden="true"
+        />
+        <div className="border-b border-slate-100 px-6 py-6 text-center text-slate-900 dark:border-white/10 dark:text-white">
           <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 text-white shadow-lg shadow-indigo-500/30">
             <Ticket className="h-6 w-6" aria-hidden="true" />
           </div>
           <h1 className="font-display text-2xl font-bold">Welcome back</h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-indigo-100/85">
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             Sign in to pick your seats and manage your passes.
           </p>
         </div>

@@ -156,30 +156,31 @@ export function SeatSelectionPage() {
         </div>
       </div>
 
-      {/* Hero Event Strip */}
-      <div className="mt-4 overflow-hidden rounded-2xl border border-indigo-100/90 hero-surface p-6 text-slate-900 shadow-lg dark:border-white/15 dark:text-white">
-        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+      {/* Event Header Card */}
+      <Card className="mt-4 overflow-hidden">
+        <div className={`h-1.5 w-full ${visual.gradientBar}`} aria-hidden="true" />
+        <div className="flex flex-col gap-3 p-6 md:flex-row md:items-center md:justify-between">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200/80 bg-white/80 px-3 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-widest text-indigo-700 dark:border-white/15 dark:bg-white/10 dark:text-indigo-200">
-              <Sparkles className="h-3 w-3 text-fuchsia-600 dark:text-fuchsia-300" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200/80 bg-indigo-50/70 px-3 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-widest text-indigo-700 dark:border-indigo-400/25 dark:bg-indigo-500/15 dark:text-indigo-300">
+              <Sparkles className="h-3 w-3 text-fuchsia-600 dark:text-fuchsia-400" />
               Interactive Seat Selection
             </span>
-            <h1 className="mt-2 font-display text-2xl font-bold tracking-tight sm:text-3xl">
+            <h1 className="mt-2 font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
               {event.name}
             </h1>
-            <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-slate-600 dark:text-indigo-100/90">
+            <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-slate-600 dark:text-slate-300">
               <span className="inline-flex items-center gap-1.5">
-                <Calendar className="h-4 w-4 text-indigo-600 dark:text-cyan-300" />
+                <Calendar className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
                 {formatEventDateTime(event.dateTime)}
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-4 w-4 text-fuchsia-600 dark:text-fuchsia-300" />
+                <MapPin className="h-4 w-4 text-fuchsia-600 dark:text-fuchsia-400" />
                 {event.venue}
               </span>
             </div>
           </div>
-          <div className="rounded-xl border border-indigo-200/80 bg-white/85 px-4 py-3 text-left shadow-sm backdrop-blur-sm dark:border-white/15 dark:bg-white/10 md:text-right">
-            <span className="block font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-indigo-200">
+          <div className="rounded-xl border border-indigo-100 bg-indigo-50/60 px-4 py-3 text-left dark:border-white/10 dark:bg-white/5 md:text-right">
+            <span className="block font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Ticket Price
             </span>
             <span className="font-display text-2xl font-bold text-slate-900 dark:text-white tabular-nums">
@@ -187,7 +188,7 @@ export function SeatSelectionPage() {
             </span>
           </div>
         </div>
-      </div>
+      </Card>
 
       {confirmedBooking && (
         <Alert tone="success" title="Booking confirmed!" className="mt-6">
