@@ -1,7 +1,9 @@
 import { Router } from 'express';
+import { bookingController } from '../controllers/booking.controller';
 import { eventController } from '../controllers/event.controller';
 import { authenticate, authorize, optionalAuthenticate } from '../middleware/auth';
 import { validateBody, validateParams, validateQuery } from '../middleware/validate';
+import { bookTicketsSchema } from '../validators/booking.validator';
 import {
   addSeatsSchema,
   createEventSchema,
@@ -46,6 +48,13 @@ router.post(
   validateParams(eventIdParamSchema),
   validateBody(addSeatsSchema),
   eventController.addSeats,
+);
+router.post(
+  '/:id/book',
+  authenticate,
+  validateParams(eventIdParamSchema),
+  validateBody(bookTicketsSchema),
+  bookingController.book,
 );
 
 export default router;
