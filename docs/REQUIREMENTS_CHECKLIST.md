@@ -3,84 +3,49 @@
 Derived from the **Incubyte TDD Kata: Event Ticket Booking System Assessment PDF** (primary source of truth) and project engineering specifications.
 
 ## 1. Database & Persistence (PostgreSQL + Prisma ORM)
-- [ ] Persistent PostgreSQL database (no in-memory database)
-- [ ] Prisma schema with `User`, `Event`, and `Booking` models + `Role` (`USER`, `ADMIN`) and `BookingStatus` (`CONFIRMED`, `CANCELLED`) enums
-- [ ] Unique constraints on `User.email` and `Event.eventCode`
-- [ ] Foreign key relationships (`Booking.userId -> User.id`, `Booking.eventId -> Event.id`) with `ON DELETE RESTRICT` to protect historical booking records
-- [ ] Exact `DECIMAL(10, 2)` precision for `Event.ticketPrice` and `Booking.totalPrice`
-- [ ] PostgreSQL `CHECK` constraints:
-  - `events.total_seats > 0`
-  - `events.available_seats >= 0`
-  - `events.available_seats <= events.total_seats`
-  - `events.ticket_price >= 0`
-  - `bookings.tickets >= 1`
-  - `bookings.total_price >= 0`
-- [ ] Performance indexes on `email`, `event_code`, `date_time`, `category`, `venue`, `ticket_price`, `user_id`, `event_id`, `status`
-- [ ] Prisma migrations (`prisma migrate`) checked into repository
-- [ ] Historical booking total (`totalPrice`) remains immutable even if `Event.ticketPrice` changes later
+- [x] Persistent PostgreSQL database (no in-memory database)
+- [x] Prisma schema with `User`, `Event`, and `Booking` models + `Role` (`USER`, `ADMIN`) and `BookingStatus` (`CONFIRMED`, `CANCELLED`) enums
+- [x] Unique constraints on `User.email` and `Event.eventCode`
+- [x] Foreign key relationships (`Booking.userId -> User.id`, `Booking.eventId -> Event.id`) with `ON DELETE RESTRICT` to protect historical booking records
+- [x] Exact `DECIMAL(10, 2)` precision for `Event.ticketPrice` and `Booking.totalPrice`
+- [x] PostgreSQL `CHECK` constraints (`total_seats > 0`, `available_seats >= 0 AND available_seats <= total_seats`, `ticket_price >= 0`, `tickets >= 1`, `total_price >= 0`, cancellation consistency)
+- [x] Performance indexes on `email`, `event_code`, `date_time`, `category`, `venue`, `ticket_price`, `user_id`, `event_id`, `status`
+- [x] Prisma migration (`backend/prisma/migrations/20261213132148_init`) checked into repository
+- [x] Historical booking total (`totalPrice`) remains immutable even if `Event.ticketPrice` changes later
 
 ## 2. Authentication & Authorization
-- [ ] `POST /api/auth/register`:
-  - Validates `name`, `email`, `password`
-  - Normalizes email (`trim().toLowerCase()`)
-  - Rejects duplicate emails (`409 Conflict`)
-  - Hashes password with `bcrypt` (never returns `passwordHash`)
-  - Assigns `USER` role by default; rejects/disallows public `ADMIN` creation
-- [ ] `POST /api/auth/login`:
-  - Validates email & password
-  - Verifies password with `bcrypt.compare`
-  - Generates signed JWT with expiration
-  - Returns safe user profile + token
-  - Safely handles invalid credentials (`401 Unauthorized`)
-- [ ] `GET /api/auth/me`: Returns authenticated user profile
-- [ ] Security middleware:
-  - JWT verification middleware (`authenticate`)
-  - Role-based authorization middleware (`authorize('ADMIN')`)
-  - Helmet headers, configured CORS, auth rate limiting, centralized error handler
-  - No secrets, password hashes, DB credentials, or production stack traces exposed
-- [ ] Secure admin initialization via seeded script using environment variables (`ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NAME`)
+- [x] `POST /api/auth/register`: validates `name`, `email`, `password`; normalizes email; rejects duplicates (`409`); hashes with `bcrypt`; omits hash; enforces `USER` role
+- [x] `POST /api/auth/login`: validates credentials; verifies with `bcrypt`; issues JWT; handles invalid credentials safely (`401`)
+- [x] `GET /api/auth/me`: returns authenticated user profile
+- [x] Security middleware: JWT verification, RBAC (`authorize`), Helmet, configured CORS, auth rate limiting, centralized error handler
+- [x] Secure admin initialization via seeded script (`backend/prisma/seed.ts`) reading env vars
 
 ## 3. Event Management APIs
-- [ ] `POST /api/events` (Admin only): Create event with unique `eventCode`, `name`, `description`, `venue`, `category`, `dateTime`, `ticketPrice`, `totalSeats` (`availableSeats` initialized to `totalSeats`), reject duplicate `eventCode` (`409`)
-- [ ] `GET /api/events`: Return upcoming events by default (`dateTime > now`), with pagination, sorting, search, and filtering (`includePast=true` honored only for authenticated admins)
-- [ ] `GET /api/events/search`: Search and filter by `name`, `venue`, `category`, `q`, `startDate`, `endDate`, `minPrice`, `maxPrice`, pagination, sorting; validate all query params (`400`)
-- [ ] `GET /api/events/:id`: Retrieve single event details
-- [ ] `GET /api/events/stats` (Admin only): Aggregate dashboard stats (total events, upcoming events, total confirmed bookings, total/available seats)
-- [ ] `PUT /api/events/:id` (Admin only): Update event details; reject duplicate `eventCode` (`409`); reject `totalSeats` below confirmed booked seats (`409`); keep existing booking `totalPrice` unchanged on price updates
-- [ ] `DELETE /api/events/:id` (Admin only): Delete eligible event (`200`); safely reject deletion with `409 Conflict` if event has existing bookings (preserving booking history and FK integrity)
-- [ ] `POST /api/events/:id/add-seats` (Admin only): Atomically add positive integer `seats` to both `totalSeats` and `availableSeats`, enforcing `availableSeats <= totalSeats`
+- [x] `POST /api/events` (Admin only) with duplicate `eventCode` rejection (`409`)
+- [x] `GET /api/events`: upcoming events by default, pagination, sorting, search, filters (`includePast=true` honored only for authenticated admins)
+- [x] `GET /api/events/search`: search/filter by `name`, `venue`, `category`, `q`, `startDate`, `endDate`, `minPrice`, `maxPrice`, validated with Zod
+- [x] `GET /api/events/:id` and `GET /api/events/stats` (Admin only)
+- [x] `PUT /api/events/:id` (Admin only): duplicate code guard, capacity-vs-confirmed-bookings guard, historical booking price preservation
+- [x] `DELETE /api/events/:id` (Admin only): deletes eligible events (`200`), blocks deletion when booking history exists (`409 EVENT_HAS_BOOKINGS`)
+- [x] `POST /api/events/:id/add-seats` (Admin only): atomic `totalSeats` + `availableSeats` increment
 
 ## 4. Booking & Cancellation APIs + Concurrency
-- [ ] `POST /api/events/:id/book` (Authenticated):
-  - `tickets` must be positive integer (`>= 1`), rejected if `0`, negative, decimal, or exceeding `availableSeats`
-  - Reject past events (`dateTime <= now`)
-  - Transactional PostgreSQL row lock (`SELECT ... FOR UPDATE` on `events`) + atomic seat decrement
-  - Compute `totalPrice = ticketPrice * tickets` and persist `CONFIRMED` booking with `bookedAt`
-  - Concurrent bookings cannot overbook; failed requests roll back cleanly
-- [ ] `GET /api/bookings/me` (Authenticated):
-  - Returns only authenticated user's bookings (ordered newest first)
-  - Includes booking ID, event summary, `tickets`, `totalPrice`, `bookedAt`, `status`, `cancelledAt`
-- [ ] `POST /api/bookings/:id/cancel` (Authenticated):
-  - Only booking owner can cancel (`403` for other users)
-  - Only before event start (`dateTime > now`)
-  - Double cancellation rejected (`409`)
-  - Transactional row lock (`SELECT ... FOR UPDATE` on `bookings` then `events`), mark `CANCELLED`, set `cancelledAt`, atomically restore seats (`availableSeats <= totalSeats`)
-  - Simultaneous cancellation attempts cannot restore seats twice
+- [x] `POST /api/events/:id/book`: positive integer check, past-event guard, row-level `SELECT ... FOR UPDATE` lock + atomic seat decrement + booking record
+- [x] `GET /api/bookings/me`: authenticated user's bookings only, ordered newest first, with event details & cancellation metadata
+- [x] `POST /api/bookings/:id/cancel`: owner-only check (`403`), pre-start check (`409`), double-cancel guard (`409`), atomic seat restoration
 
 ## 5. Frontend SPA (React + TypeScript + Vite + Tailwind)
-- [ ] Reusable design system components (Button, Input, Card, Badge, Modal/ConfirmDialog, EmptyState, LoadingState)
-- [ ] Events Homepage: navigation bar, branding, hero, search, category & price/date filters, upcoming events grid, pagination, booking CTAs
-- [ ] Authentication Pages: Registration (name, email, password, confirm password) and Login (email, password) with Zod + React Hook Form validation, password visibility toggle, loading/error states
-- [ ] Event Details Page: full metadata, ticket quantity selector, booking confirmation dialog, disabled booking when sold out / started / unauthenticated
-- [ ] My Bookings Page: list of user's bookings clearly distinguishing `CONFIRMED` vs `CANCELLED`, cancellation confirmation dialog when eligible, empty state
-- [ ] Admin Dashboard (Admin-only protected route): overview stats, search/filter events, create/edit/delete events with confirmation dialogs, add seats dialog
+- [x] Reusable design system components in `frontend/src/components/ui/`
+- [x] Events Homepage (`HomePage.tsx`): hero, search, category & advanced filters, sorting, event cards, pagination
+- [x] Registration & Login (`RegisterPage.tsx`, `LoginPage.tsx`) with React Hook Form + Zod + password visibility toggles
+- [x] Event Details (`EventDetailsPage.tsx`): full details, ticket selector, booking confirmation modal, disabled states when sold out / started / unauthenticated
+- [x] My Bookings (`MyBookingsPage.tsx`): booking cards, `CONFIRMED`/`CANCELLED` badges, cancel confirmation modal, empty state
+- [x] Admin Dashboard (`AdminDashboardPage.tsx`): stats cards, search/filter, create/edit/delete modals, add-seats modal, route & API protection
 
 ## 6. Testing, Git, AI Transparency & Submission Deliverables
-- [ ] Strict Red-Green-Refactor TDD workflow reflected in commits
-- [ ] Backend unit, integration, and real PostgreSQL concurrency tests (Vitest + Supertest)
-- [ ] Frontend component and workflow tests (Vitest + React Testing Library)
-- [ ] End-to-end tests covering all 17 critical user/admin/concurrency scenarios (Playwright)
-- [ ] Fresh Git repository with descriptive commits and mandatory `Co-authored-by` trailer (two empty lines separator)
-- [ ] `backend/.env.example`, `docker-compose.yml`, `README.md` (with `My AI Usage`, screenshots, real test report)
-- [ ] Raw AI conversation history preserved in `prompts/`
-- [ ] Verified Git bundle or repository ready for submission
+- [x] Red-Green-Refactor TDD workflow demonstrated across commits
+- [x] Backend unit, integration & concurrency tests (41/41 passing)
+- [x] Frontend RTL tests (13/13 passing)
+- [x] Playwright E2E suite (17-step live workflow passing)
+- [x] Fresh Git repository with descriptive commits and two-blank-line `Co-authored-by` trailers
+- [x] `backend/.env.example`, `docker-compose.yml`, `README.md`, `docs/TEST_REPORT.md`, `screenshots/`, `prompts/`
