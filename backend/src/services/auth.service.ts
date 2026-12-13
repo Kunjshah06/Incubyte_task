@@ -1,8 +1,9 @@
 import { Prisma, Role, User } from '@prisma/client';
 import { userRepository, UserRepository } from '../repositories/user.repository';
-import { ConflictError } from '../utils/errors';
-import { hashPassword } from '../utils/password';
-import { RegisterInput } from '../validators/auth.validator';
+import { ConflictError, NotFoundError, UnauthorizedError } from '../utils/errors';
+import { signAuthToken } from '../utils/jwt';
+import { hashPassword, verifyPassword } from '../utils/password';
+import { LoginInput, RegisterInput } from '../validators/auth.validator';
 
 export interface PublicUserDto {
   id: string;
@@ -56,6 +57,39 @@ export class AuthService {
       }
       throw err;
     }
+  }
+
+  async login(input: LoginInput): Promise<{ token: string; user: PublicUserDto }> {
+    const normalizedEmail = input.email.trim().toLowerCase();
+    const user = await this.users.findByEmail(normalizedEmail);
+
+    if (!user) {
+      throw new UnauthorizedError('Invalid email or password', 'INVALID_CREDENTIALS');
+    }
+
+    const passwordMatches = await verifyPassword(input.password, user.passwordHash);
+    if (!passwordMatches) {
+      throw new UnauthorizedError('Invalid email or password', 'INVALID_CREDENTIALS');
+    }
+
+    const token = signAuthToken({
+      sub: user.id,
+      email: user.email,
+      role: user.role,
+    });
+
+    return {
+      token,
+      user: toPublicUser(user),
+    };
+  }
+
+  async getCurrentUser(userId: string): Promise<{ user: PublicUserDto }> {
+    const user = await this.users.findById(userId);
+    if (!user) {
+      throw new NotFoundError('User not found', 'USER_NOT_FOUND');
+    }
+    return { user: toPublicUser(user) };
   }
 }
 
