@@ -243,23 +243,29 @@ npm run dev:frontend
 
 ## 19. Screenshots of the Application
 
-### Event Discovery Homepage (Desktop)
-![Homepage Event Discovery](screenshots/01-homepage-discovery.png)
+### Event Discovery Homepage (Desktop — Light Theme)
+![Homepage Event Discovery Light Theme](screenshots/01-homepage-discovery.png)
 
-### Event Details & Ticket Selector
-![Event Details](screenshots/02-event-details.png)
+### Event Discovery Homepage (Desktop — Dark Theme)
+![Homepage Event Discovery Dark Theme](screenshots/02-homepage-dark.png)
+
+### Event Details & Interactive Booking CTA
+![Event Details](screenshots/03-event-details.png)
+
+### Interactive Seat Selection Map
+![Interactive Seat Selection](screenshots/04-seat-selection.png)
 
 ### Booking Confirmation Modal
-![Booking Confirmation Modal](screenshots/03-booking-confirm-modal.png)
+![Booking Confirmation Modal](screenshots/05-booking-confirm-modal.png)
 
 ### My Bookings & Cancellation View
-![My Bookings](screenshots/04-my-bookings.png)
+![My Bookings](screenshots/06-my-bookings.png)
 
 ### Admin Management Dashboard
-![Admin Dashboard](screenshots/05-admin-dashboard.png)
+![Admin Dashboard](screenshots/07-admin-dashboard.png)
 
 ### Mobile Responsive Layout (390px)
-![Mobile Homepage](screenshots/06-mobile-homepage.png)
+![Mobile Homepage](screenshots/08-mobile-homepage.png)
 
 ---
 
