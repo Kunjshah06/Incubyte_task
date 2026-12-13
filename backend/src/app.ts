@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import { env } from './config/env';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler';
 import authRoutes from './routes/auth.routes';
+import eventRoutes from './routes/event.routes';
 import { sendSuccess } from './utils/apiResponse';
 
 export function createApp() {
@@ -23,6 +24,7 @@ export function createApp() {
   });
 
   app.use('/api/auth', authRoutes);
+  app.use('/api/events', eventRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
