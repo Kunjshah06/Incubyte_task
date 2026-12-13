@@ -94,7 +94,7 @@ export function HomePage() {
     <div>
       {/* Editorial Hero Section */}
       <section className="border-b border-slate-200 bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-widest text-brand-600">
               Live Experiences & Instant Reservations

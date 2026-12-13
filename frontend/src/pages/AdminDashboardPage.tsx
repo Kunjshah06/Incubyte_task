@@ -335,16 +335,16 @@ export function AdminDashboardPage() {
                             {evt.category}
                           </Badge>
                         </td>
-                        <td className="px-5 py-4 text-slate-600">
+                        <td className="whitespace-nowrap px-5 py-4 text-slate-600">
                           <div>{formatEventDateTime(evt.dateTime)}</div>
                           {past && (
                             <span className="text-xs font-medium text-slate-400">Past event</span>
                           )}
                         </td>
-                        <td className="px-5 py-4 font-semibold text-slate-900 tabular-nums">
+                        <td className="whitespace-nowrap px-5 py-4 font-semibold text-slate-900 tabular-nums">
                           {formatCurrency(evt.ticketPrice)}
                         </td>
-                        <td className="px-5 py-4 tabular-nums">
+                        <td className="whitespace-nowrap px-5 py-4 tabular-nums">
                           <span className="font-semibold text-slate-900">{evt.availableSeats}</span>
                           <span className="text-slate-400"> / {evt.totalSeats}</span>
                         </td>
