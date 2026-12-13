@@ -1,11 +1,11 @@
 import { Event, Prisma } from '@prisma/client';
-import { AdminStatsResult, eventRepository, EventRepository } from '../repositories/event.repository';
-import { ConflictError, NotFoundError } from '../utils/errors';
 import {
-  CreateEventInput,
-  EventQueryInput,
-  UpdateEventInput,
-} from '../validators/event.validator';
+  AdminStatsResult,
+  eventRepository,
+  EventRepository,
+} from '../repositories/event.repository';
+import { ConflictError, NotFoundError } from '../utils/errors';
+import { CreateEventInput, EventQueryInput, UpdateEventInput } from '../validators/event.validator';
 
 export interface EventDto {
   id: string;

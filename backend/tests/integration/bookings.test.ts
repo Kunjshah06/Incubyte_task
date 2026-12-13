@@ -61,7 +61,10 @@ describe('Booking & Cancellation APIs (TDD)', () => {
   });
 
   it('retains historical booking totalPrice when event ticketPrice changes later', async () => {
-    const { token: adminToken } = await createTestUser({ role: 'ADMIN', email: 'admin@price.local' });
+    const { token: adminToken } = await createTestUser({
+      role: 'ADMIN',
+      email: 'admin@price.local',
+    });
     const { token: userToken } = await createTestUser({ role: 'USER', email: 'user@price.local' });
 
     const event = await prisma.event.create({
@@ -173,9 +176,7 @@ describe('Booking & Cancellation APIs (TDD)', () => {
       },
     });
 
-    const unauth = await request(app)
-      .post(`/api/events/${pastEvent.id}/book`)
-      .send({ tickets: 1 });
+    const unauth = await request(app).post(`/api/events/${pastEvent.id}/book`).send({ tickets: 1 });
     expect(unauth.status).toBe(401);
 
     const pastRes = await request(app)

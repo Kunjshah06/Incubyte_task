@@ -85,8 +85,7 @@ async function seedDemoEvents(): Promise<void> {
     {
       eventCode: 'THT-GLASS-26',
       name: 'The Glass Clockmaker — Stage Play',
-      description:
-        'Critically acclaimed contemporary drama in two acts with live chamber score.',
+      description: 'Critically acclaimed contemporary drama in two acts with live chamber score.',
       venue: 'Prithvi Cultural Playhouse, Mumbai',
       category: 'theatre',
       dateTime: daysFromNow(10, 19),

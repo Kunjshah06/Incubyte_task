@@ -9,7 +9,9 @@ export async function createTestUser(overrides?: {
   password?: string;
   role?: Role;
 }) {
-  const email = (overrides?.email ?? `user-${Date.now()}-${Math.random()}@test.local`).toLowerCase();
+  const email = (
+    overrides?.email ?? `user-${Date.now()}-${Math.random()}@test.local`
+  ).toLowerCase();
   const passwordHash = await hashPassword(overrides?.password ?? 'Password123!');
   const user = await prisma.user.create({
     data: {

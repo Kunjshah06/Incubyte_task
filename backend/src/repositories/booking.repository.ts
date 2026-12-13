@@ -96,10 +96,7 @@ export class BookingRepository {
     });
   }
 
-  async cancelBookingTransactional(
-    bookingId: string,
-    userId: string,
-  ): Promise<BookingWithEvent> {
+  async cancelBookingTransactional(bookingId: string, userId: string): Promise<BookingWithEvent> {
     return prisma.$transaction(async (tx) => {
       // Lock booking row first to serialize concurrent cancellations of the same booking
       const lockedBookings = await tx.$queryRaw<LockedBookingRow[]>`
@@ -121,10 +118,7 @@ export class BookingRepository {
       const booking = lockedBookings[0];
 
       if (booking.userId !== userId) {
-        throw new ForbiddenError(
-          'You are not authorized to cancel this booking',
-          'FORBIDDEN',
-        );
+        throw new ForbiddenError('You are not authorized to cancel this booking', 'FORBIDDEN');
       }
 
       if (booking.status === BookingStatus.CANCELLED) {

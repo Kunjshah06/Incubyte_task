@@ -26,9 +26,7 @@ export const loginSchema = z.object({
     .trim()
     .toLowerCase()
     .email('Please provide a valid email address'),
-  password: z
-    .string({ required_error: 'Password is required' })
-    .min(1, 'Password is required'),
+  password: z.string({ required_error: 'Password is required' }).min(1, 'Password is required'),
 });
 
 export type LoginInput = z.infer<typeof loginSchema>;

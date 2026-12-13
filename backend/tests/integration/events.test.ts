@@ -187,7 +187,9 @@ describe('Event Management APIs (TDD)', () => {
     it('supports pagination on GET /api/events', async () => {
       await seedSampleEvents();
 
-      const page1 = await request(app).get('/api/events?page=1&limit=2&sortBy=dateTime&sortOrder=asc');
+      const page1 = await request(app).get(
+        '/api/events?page=1&limit=2&sortBy=dateTime&sortOrder=asc',
+      );
       expect(page1.status).toBe(200);
       expect(page1.body.data.events).toHaveLength(2);
       expect(page1.body.data.pagination).toMatchObject({
@@ -199,7 +201,9 @@ describe('Event Management APIs (TDD)', () => {
         hasPrev: false,
       });
 
-      const page2 = await request(app).get('/api/events?page=2&limit=2&sortBy=dateTime&sortOrder=asc');
+      const page2 = await request(app).get(
+        '/api/events?page=2&limit=2&sortBy=dateTime&sortOrder=asc',
+      );
       expect(page2.status).toBe(200);
       expect(page2.body.data.events).toHaveLength(1);
     });
@@ -388,6 +392,82 @@ describe('Event Management APIs (TDD)', () => {
         .set('Authorization', `Bearer ${adminToken}`);
       expect(delBlocked.status).toBe(409);
       expect(delBlocked.body.error.code).toBe('EVENT_HAS_BOOKINGS');
+    });
+
+    it('retrieves single event by ID, enforces admin-only stats and includePast access, and rejects invalid UUIDs', async () => {
+      const { token: adminToken } = await createTestUser({
+        role: 'ADMIN',
+        email: 'admin@stats.test',
+      });
+      const { token: userToken } = await createTestUser({
+        role: 'USER',
+        email: 'user@stats.test',
+      });
+
+      const futureEvt = await prisma.event.create({
+        data: {
+          eventCode: 'STAT-1',
+          name: 'Stats Future Event',
+          venue: 'Main Hall',
+          category: 'conference',
+          dateTime: new Date(futureDate(5)),
+          ticketPrice: 50,
+          totalSeats: 100,
+          availableSeats: 80,
+        },
+      });
+      await prisma.event.create({
+        data: {
+          eventCode: 'STAT-PAST',
+          name: 'Stats Past Event',
+          venue: 'Old Hall',
+          category: 'concert',
+          dateTime: new Date(pastDate(2)),
+          ticketPrice: 30,
+          totalSeats: 50,
+          availableSeats: 10,
+        },
+      });
+
+      const detailRes = await request(app).get(`/api/events/${futureEvt.id}`);
+      expect(detailRes.status).toBe(200);
+      expect(detailRes.body.data.event.eventCode).toBe('STAT-1');
+
+      const badIdRes = await request(app).get('/api/events/not-a-uuid');
+      expect(badIdRes.status).toBe(400);
+      expect(badIdRes.body.error.code).toBe('VALIDATION_ERROR');
+
+      const missingRes = await request(app).get('/api/events/00000000-0000-0000-0000-000000000000');
+      expect(missingRes.status).toBe(404);
+
+      const userIncludePast = await request(app)
+        .get('/api/events?includePast=true')
+        .set('Authorization', `Bearer ${userToken}`);
+      expect(userIncludePast.status).toBe(200);
+      expect(userIncludePast.body.data.events).toHaveLength(1);
+
+      const adminIncludePast = await request(app)
+        .get('/api/events?includePast=true')
+        .set('Authorization', `Bearer ${adminToken}`);
+      expect(adminIncludePast.status).toBe(200);
+      expect(adminIncludePast.body.data.events).toHaveLength(2);
+
+      const userStats = await request(app)
+        .get('/api/events/stats')
+        .set('Authorization', `Bearer ${userToken}`);
+      expect(userStats.status).toBe(403);
+
+      const adminStats = await request(app)
+        .get('/api/events/stats')
+        .set('Authorization', `Bearer ${adminToken}`);
+      expect(adminStats.status).toBe(200);
+      expect(adminStats.body.data.stats).toMatchObject({
+        totalEvents: 2,
+        upcomingEvents: 1,
+        totalSeats: 150,
+        availableSeats: 90,
+        bookedSeats: 60,
+      });
     });
   });
 });

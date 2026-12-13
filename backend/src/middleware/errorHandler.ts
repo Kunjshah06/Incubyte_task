@@ -29,13 +29,23 @@ export function errorHandler(
 
   if (err instanceof Prisma.PrismaClientKnownRequestError) {
     if (err.code === 'P2002') {
-      return sendError(res, 409, 'A record with that unique value already exists', 'DUPLICATE_RESOURCE');
+      return sendError(
+        res,
+        409,
+        'A record with that unique value already exists',
+        'DUPLICATE_RESOURCE',
+      );
     }
     if (err.code === 'P2025') {
       return sendError(res, 404, 'Requested resource was not found', 'NOT_FOUND');
     }
     if (err.code === 'P2003') {
-      return sendError(res, 409, 'Operation violates referential integrity', 'FOREIGN_KEY_CONFLICT');
+      return sendError(
+        res,
+        409,
+        'Operation violates referential integrity',
+        'FOREIGN_KEY_CONFLICT',
+      );
     }
   }
 

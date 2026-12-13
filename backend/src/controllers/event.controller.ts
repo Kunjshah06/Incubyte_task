@@ -21,7 +21,10 @@ export class EventController {
   list = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const isAdmin = req.user?.role === 'ADMIN';
-      const result = await eventService.listEvents(req.query as unknown as EventQueryInput, isAdmin);
+      const result = await eventService.listEvents(
+        req.query as unknown as EventQueryInput,
+        isAdmin,
+      );
       sendSuccess(res, 200, 'Events retrieved successfully', result);
     } catch (err) {
       next(err);

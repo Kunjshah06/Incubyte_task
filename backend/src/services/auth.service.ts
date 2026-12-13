@@ -31,10 +31,7 @@ export class AuthService {
     const existing = await this.users.findByEmail(normalizedEmail);
 
     if (existing) {
-      throw new ConflictError(
-        'An account with this email already exists',
-        'EMAIL_ALREADY_EXISTS',
-      );
+      throw new ConflictError('An account with this email already exists', 'EMAIL_ALREADY_EXISTS');
     }
 
     const passwordHash = await hashPassword(input.password);

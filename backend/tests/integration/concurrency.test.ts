@@ -59,9 +59,7 @@ describe('PostgreSQL Concurrency & Race Condition Protection (TDD)', () => {
 
   it('allows exactly N successful bookings out of 10 simultaneous requests when 3 seats remain', async () => {
     const users = await Promise.all(
-      Array.from({ length: 10 }, (_, idx) =>
-        createTestUser({ email: `burst-${idx}@test.local` }),
-      ),
+      Array.from({ length: 10 }, (_, idx) => createTestUser({ email: `burst-${idx}@test.local` })),
     );
 
     const event = await prisma.event.create({

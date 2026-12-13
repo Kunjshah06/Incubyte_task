@@ -5,7 +5,9 @@ import { prisma } from './config/prisma';
 const app = createApp();
 
 const server = app.listen(env.PORT, () => {
-  console.log(`Event Ticket Booking API listening on http://localhost:${env.PORT} (${env.NODE_ENV})`);
+  console.log(
+    `Event Ticket Booking API listening on http://localhost:${env.PORT} (${env.NODE_ENV})`,
+  );
 });
 
 async function shutdown(signal: string): Promise<void> {
