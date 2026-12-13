@@ -32,13 +32,13 @@ All test suites were executed against real PostgreSQL 16.6 databases (`event_boo
 - **Test Files**:
   - `src/test/AuthPages.test.tsx` — 3 passed (registration validation & mismatched passwords, successful registration redirect, login validation & API error banner)
   - `src/test/HomePage.test.tsx` — 3 passed (loading skeleton -> event cards, sold-out disabled Book button, search/category query execution, API error alert)
-  - `src/test/BookingFlows.test.tsx` — 4 passed (disabled booking when unauthenticated, disabled booking when sold out, booking confirmation modal flow, My Bookings history & cancellation confirmation dialog)
+  - `src/test/BookingFlows.test.tsx` — 4 passed (disabled booking when unauthenticated, disabled booking when sold out, Event Details → SeatSelectionPage interactive seat toggling/disabled occupied seats/dynamic total/confirmation, My Bookings history & cancellation confirmation dialog)
   - `src/test/AdminRouteAndDashboard.test.tsx` — 3 passed (unauthenticated redirect to login, regular USER blocked with Access Restricted, ADMIN stats & event table rendering)
 - **V8 Coverage**:
-  - Statements: **69.90%**
-  - Branches: **71.48%**
-  - Functions: **43.36%**
-  - Lines: **69.90%**
+  - Statements: **71.53%**
+  - Branches: **70.33%**
+  - Functions: **47.58%**
+  - Lines: **71.53%**
 
 ## 4. End-to-End Playwright Verification (`npm run test:e2e`)
 
@@ -47,7 +47,7 @@ All test suites were executed against real PostgreSQL 16.6 databases (`event_boo
   1. Homepage discovery & mobile responsive menu (`390x844` and `1440x900`).
   2. Admin login, event creation (`E2E-*`), and seat expansion (`+5` -> `15 / 15`).
   3. Regular user registration, login, and `/admin` RBAC restriction check.
-  4. Event search, event detail inspection, 4-ticket booking confirmation modal (`11 / 15` remaining).
+  4. Event search, event detail inspection, redirect to interactive seat map (`/events/:id/seats`), selecting 4 available seats (`$500.00` total), booking confirmation modal, and verifying `11 / 15` open + `4` occupied seats.
   5. `My Bookings` display with historical total (`$500.00`) and `CONFIRMED` status.
   6. Cross-user cancellation denial (`403`), regular-user event creation denial (`403`).
   7. Owner cancellation via confirmation dialog (`CANCELLED`, `4 seats restored`, `15 / 15` remaining) and double-cancellation rejection (`409`).
