@@ -9,6 +9,7 @@ import { LoginPage } from './pages/LoginPage';
 import { MyBookingsPage } from './pages/MyBookingsPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { RegisterPage } from './pages/RegisterPage';
+import { SeatSelectionPage } from './pages/SeatSelectionPage';
 import { AdminRoute, ProtectedRoute } from './routes/RouteGuards';
 
 const queryClient = new QueryClient({
@@ -27,6 +28,7 @@ export function AppRoutes() {
       <Route element={<MainLayout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/events/:id" element={<EventDetailsPage />} />
+        <Route path="/events/:id/seats" element={<SeatSelectionPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
 

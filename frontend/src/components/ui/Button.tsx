@@ -13,20 +13,20 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-brand-600 text-white hover:bg-brand-700 focus-visible:ring-brand-500 shadow-sm disabled:bg-stone-200 disabled:text-stone-400 disabled:shadow-none',
+    'bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 text-white hover:from-indigo-500 hover:via-violet-500 hover:to-fuchsia-500 active:scale-[0.98] focus-visible:ring-indigo-500 shadow-md shadow-indigo-500/20 disabled:from-slate-200 disabled:via-slate-200 disabled:to-slate-200 disabled:text-slate-400 disabled:shadow-none disabled:active:scale-100',
   secondary:
-    'bg-ink text-white hover:bg-stone-800 focus-visible:ring-ink shadow-sm disabled:bg-stone-300 disabled:text-stone-500',
+    'bg-gradient-to-r from-slate-900 to-indigo-950 text-white hover:from-slate-800 hover:to-indigo-900 active:scale-[0.98] focus-visible:ring-slate-900 shadow-md shadow-slate-900/15 disabled:from-slate-300 disabled:to-slate-300 disabled:text-slate-500',
   outline:
-    'bg-white text-stone-800 border border-stone-300 hover:bg-stone-50 hover:border-stone-400 focus-visible:ring-brand-500 disabled:bg-stone-50 disabled:text-stone-400',
+    'bg-white/85 backdrop-blur-sm text-slate-700 border border-slate-200 hover:bg-white hover:border-indigo-300 hover:text-indigo-700 active:scale-[0.98] focus-visible:ring-indigo-500 disabled:bg-slate-50 disabled:text-slate-400 disabled:border-slate-200',
   danger:
-    'bg-rose-600 text-white hover:bg-rose-700 focus-visible:ring-rose-500 shadow-sm disabled:bg-rose-300',
+    'bg-gradient-to-r from-rose-600 to-pink-600 text-white hover:from-rose-500 hover:to-pink-500 active:scale-[0.98] focus-visible:ring-rose-500 shadow-md shadow-rose-500/20 disabled:from-rose-300 disabled:to-rose-300',
   ghost:
-    'bg-transparent text-stone-600 hover:bg-stone-200/60 hover:text-ink focus-visible:ring-stone-400',
+    'bg-transparent text-slate-600 hover:bg-indigo-50/70 hover:text-indigo-700 focus-visible:ring-indigo-400',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: 'px-3 py-1.5 text-xs font-semibold rounded-lg gap-1.5',
-  md: 'px-4 py-2 text-sm font-semibold rounded-lg gap-2',
+  sm: 'px-3.5 py-1.5 text-xs font-semibold rounded-xl gap-1.5',
+  md: 'px-4 py-2 text-sm font-semibold rounded-xl gap-2',
   lg: 'px-5 py-2.5 text-sm font-semibold rounded-xl gap-2',
 };
 
@@ -50,7 +50,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         type={type}
         disabled={disabled || isLoading}
-        className={`inline-flex items-center justify-center transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
+        className={`inline-flex items-center justify-center transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
         {...props}
       >
         {isLoading ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : leftIcon}

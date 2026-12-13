@@ -4,7 +4,7 @@ const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@eventpulse.local';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'AdminPassword123!';
 
 test.describe('Full-Stack Event Ticket Booking End-to-End Workflows', () => {
-  test('verifies complete admin, booking, cancellation, RBAC, concurrency, and responsive workflows', async ({
+  test('verifies complete admin, interactive seat selection, booking, cancellation, RBAC, concurrency, and responsive workflows', async ({
     page,
     request,
   }) => {
@@ -15,16 +15,13 @@ test.describe('Full-Stack Event Ticket Booking End-to-End Workflows', () => {
     const otherEmail = `e2e.other.${suffix}@example.com`;
     const password = 'UserPassword123!';
 
-    // 1. Capture rich homepage screenshot & verify seeded discovery
+    // 1. Verify seeded discovery & responsive mobile navbar
     await page.goto('/');
     await expect(page.getByRole('heading', { name: 'Upcoming Events', exact: true })).toBeVisible();
     await expect(page.getByText('Aurora Synthwave Live Tour')).toBeVisible();
-    await page.screenshot({ path: 'screenshots/01-homepage-discovery.png', fullPage: true });
 
-    // Mobile responsive layout verification & screenshot
     await page.setViewportSize({ width: 390, height: 844 });
     await expect(page.getByLabel('Open navigation menu')).toBeVisible();
-    await page.screenshot({ path: 'screenshots/06-mobile-homepage.png', fullPage: false });
     await page.setViewportSize({ width: 1440, height: 900 });
 
     // 2. Admin logs in via UI
@@ -67,9 +64,6 @@ test.describe('Full-Stack Event Ticket Booking End-to-End Workflows', () => {
     await expect(page.getByText(/updated capacity/i)).toBeVisible();
     await expect(row).toContainText('15 / 15');
 
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await page.screenshot({ path: 'screenshots/05-admin-dashboard.png', fullPage: false });
-
     // Admin logs out
     await page.getByRole('button', { name: /log out/i }).click();
 
@@ -100,28 +94,35 @@ test.describe('Full-Stack Event Ticket Booking End-to-End Workflows', () => {
     await page.getByRole('button', { name: /^search$/i }).click();
     await expect(page.getByText(eventName)).toBeVisible();
 
-    // 9. User opens Event Details
+    // 9. User opens Event Details and proceeds to Interactive Seat Selection page
     await page.getByRole('link', { name: eventName }).click();
     await expect(page.getByRole('heading', { name: eventName })).toBeVisible();
     await expect(page.getByText('15 / 15 available')).toBeVisible();
-    await page.screenshot({ path: 'screenshots/02-event-details.png', fullPage: false });
 
     const eventUrl = page.url();
     const eventId = eventUrl.split('/events/')[1];
 
-    // 10. User selects 4 tickets and confirms booking in modal
-    for (let i = 0; i < 3; i++) {
-      await page.getByRole('button', { name: 'Increase tickets' }).click();
-    }
-    await expect(page.getByLabel('Number of Tickets')).toHaveValue('4');
-    await page.getByRole('button', { name: /book tickets/i }).click();
-    await expect(page.getByText('Confirm Ticket Booking')).toBeVisible();
-    await page.screenshot({ path: 'screenshots/03-booking-confirm-modal.png', fullPage: false });
-    await page.getByRole('button', { name: /confirm booking/i }).click();
+    await page.getByRole('button', { name: /book now — select seats/i }).click();
+    await expect(page).toHaveURL(new RegExp(`/events/${eventId}/seats$`));
+    await expect(page.getByLabel('Seat status legend')).toBeVisible();
 
-    // 11. Available seats decrease from 15 to 11
+    // 10. User interactively selects 4 available seats and confirms booking
+    const availableSeatButtons = page.getByRole('button', { name: /seat .* available/i });
+    await expect(availableSeatButtons).toHaveCount(15);
+    for (let i = 0; i < 4; i++) {
+      await availableSeatButtons.first().click();
+    }
+    await expect(page.getByText('4 selected')).toBeVisible();
+    await expect(page.getByText('$500.00')).toBeVisible();
+
+    await page.getByRole('button', { name: /confirm booking \(4\)/i }).click();
+    await expect(page.getByText('Confirm Ticket Booking')).toBeVisible();
+    await page.getByRole('button', { name: /^confirm booking$/i }).click();
+
+    // 11. Available seats decrease from 15 to 11 (and 4 seats become occupied)
     await expect(page.getByText(/booking confirmed!/i)).toBeVisible();
-    await expect(page.getByText('11 / 15 available')).toBeVisible();
+    await expect(page.getByText('11 / 15 seats open')).toBeVisible();
+    await expect(page.getByRole('button', { name: /seat .* occupied/i })).toHaveCount(4);
 
     // 12. Booking appears in My Bookings with historical price & CONFIRMED badge
     await page.getByRole('link', { name: /view my bookings/i }).click();
@@ -129,9 +130,7 @@ test.describe('Full-Stack Event Ticket Booking End-to-End Workflows', () => {
     await expect(page.getByText(eventName)).toBeVisible();
     await expect(page.getByText('$500.00')).toBeVisible();
     await expect(page.getByText('CONFIRMED', { exact: true })).toBeVisible();
-    await page.screenshot({ path: 'screenshots/04-my-bookings.png', fullPage: false });
 
-    // Extract booking ID from card for cross-user & double-cancel verification
     const bookingIdText = await page.getByText(/^ID: /).first().innerText();
     const bookingId = bookingIdText.replace('ID: ', '').trim();
 

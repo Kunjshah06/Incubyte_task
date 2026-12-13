@@ -13,17 +13,17 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
 
     return (
       <div className="space-y-1.5">
-        <label htmlFor={selectId} className="block text-sm font-medium text-stone-700">
+        <label htmlFor={selectId} className="block text-sm font-medium text-slate-700">
           {label}
         </label>
         <select
           ref={ref}
           id={selectId}
           aria-invalid={Boolean(error)}
-          className={`w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-ink transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500/20 ${
+          className={`w-full rounded-xl border bg-white/95 px-3.5 py-2.5 text-sm text-slate-900 transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500/25 ${
             error
               ? 'border-rose-400 focus:border-rose-500'
-              : 'border-stone-300 focus:border-brand-600'
+              : 'border-slate-200 focus:border-indigo-500'
           } ${className}`}
           {...props}
         >
@@ -57,17 +57,17 @@ export const TextArea = React.forwardRef<HTMLTextAreaElement, TextAreaProps>(
 
     return (
       <div className="space-y-1.5">
-        <label htmlFor={textareaId} className="block text-sm font-medium text-stone-700">
+        <label htmlFor={textareaId} className="block text-sm font-medium text-slate-700">
           {label}
         </label>
         <textarea
           ref={ref}
           id={textareaId}
           aria-invalid={Boolean(error)}
-          className={`w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-stone-400 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500/20 ${
+          className={`w-full rounded-xl border bg-white/95 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500/25 ${
             error
               ? 'border-rose-400 focus:border-rose-500'
-              : 'border-stone-300 focus:border-brand-600'
+              : 'border-slate-200 focus:border-indigo-500'
           } ${className}`}
           {...props}
         />

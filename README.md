@@ -170,8 +170,8 @@ npm run build
 All suites passed after the final code changes (full details in [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md)):
 
 - **Backend (`vitest run --coverage`)**: **6 test files passed, 41/41 tests passed** (Statements: **88.18%**, Branches: **80.91%**, Functions: **96.10%**, Lines: **88.18%**).
-- **Frontend (`vitest run --coverage`)**: **4 test files passed, 13/13 tests passed** (Statements: **69.90%**, Branches: **71.48%**, Functions: **43.36%**, Lines: **69.90%**).
-- **End-to-End (`playwright test`)**: **1/1 suite passed** verifying all 17 live workflow steps (Admin create/add-seats, User register/login, search, booking modal, My Bookings, cross-user 403, cancel + seat restoration, double-cancel 409, concurrent live overbooking guard, mobile viewport).
+- **Frontend (`vitest run --coverage`)**: **4 test files passed, 13/13 tests passed** (Statements: **71.53%**, Branches: **70.33%**, Functions: **47.58%**, Lines: **71.53%**).
+- **End-to-End (`playwright test`)**: **1/1 suite passed** verifying all 17 live workflow steps (Admin create/add-seats, User register/login, search, interactive seat selection `/events/:id/seats`, booking modal, My Bookings, cross-user 403, cancel + seat restoration, double-cancel 409, concurrent live overbooking guard, mobile viewport).
 - **Lint & Builds**: `eslint .` (0 errors/warnings) and `tsc` + `vite build` passed cleanly across both packages.
 
 ## 15. Installation Prerequisites

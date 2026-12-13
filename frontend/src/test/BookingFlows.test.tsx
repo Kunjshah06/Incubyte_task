@@ -8,6 +8,7 @@ import { TOKEN_STORAGE_KEY } from '../api/client';
 import { eventsApi } from '../api/eventsApi';
 import { EventDetailsPage } from '../pages/EventDetailsPage';
 import { MyBookingsPage } from '../pages/MyBookingsPage';
+import { SeatSelectionPage } from '../pages/SeatSelectionPage';
 import { EventItem } from '../types/api';
 import { renderWithProviders } from './testUtils';
 
@@ -42,11 +43,11 @@ const upcomingEvent: EventItem = {
   category: 'conference',
   dateTime: new Date(Date.now() + 5 * 86400_000).toISOString(),
   ticketPrice: 120,
-  totalSeats: 100,
-  availableSeats: 10,
+  totalSeats: 20,
+  availableSeats: 16,
 };
 
-describe('EventDetailsPage & MyBookingsPage Interactions', () => {
+describe('EventDetailsPage, Interactive SeatSelectionPage & MyBookingsPage', () => {
   it('disables booking when unauthenticated on EventDetailsPage', async () => {
     vi.mocked(eventsApi.getById).mockResolvedValueOnce({ event: upcomingEvent });
 
@@ -82,7 +83,7 @@ describe('EventDetailsPage & MyBookingsPage Interactions', () => {
     expect(screen.getByRole('button', { name: /sold out/i })).toBeDisabled();
   });
 
-  it('opens booking confirmation dialog and completes booking for authenticated user', async () => {
+  it('navigates from EventDetailsPage to SeatSelectionPage, toggles seats, calculates total, and confirms booking', async () => {
     const user = userEvent.setup();
     localStorage.setItem(TOKEN_STORAGE_KEY, 'fake-jwt');
     vi.mocked(authApi.me).mockResolvedValueOnce({
@@ -106,16 +107,33 @@ describe('EventDetailsPage & MyBookingsPage Interactions', () => {
     renderWithProviders(
       <Routes>
         <Route path="/events/:id" element={<EventDetailsPage />} />
+        <Route path="/events/:id/seats" element={<SeatSelectionPage />} />
       </Routes>,
       { route: `/events/${upcomingEvent.id}` },
     );
 
     await screen.findByText('Distributed Systems Conf');
-    await user.click(screen.getByRole('button', { name: /increase tickets/i }));
-    await user.click(screen.getByRole('button', { name: /book tickets/i }));
+    await user.click(screen.getByRole('button', { name: /book now — select seats/i }));
 
+    expect(await screen.findByLabelText(/seat status legend/i)).toBeInTheDocument();
+
+    // Occupied seats should be disabled; available seats clickable
+    const occupiedSeats = screen.getAllByRole('button', { name: /seat .* occupied/i });
+    expect(occupiedSeats).toHaveLength(4);
+    expect(occupiedSeats[0]).toBeDisabled();
+
+    const availableSeats = screen.getAllByRole('button', { name: /seat .* available/i });
+    expect(availableSeats).toHaveLength(16);
+
+    await user.click(availableSeats[0]);
+    await user.click(availableSeats[1]);
+
+    expect(screen.getByText('2 selected')).toBeInTheDocument();
+    expect(screen.getByText('$240.00')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /confirm booking \(2\)/i }));
     expect(await screen.findByText(/confirm ticket booking/i)).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: /confirm booking/i }));
+    await user.click(screen.getByRole('button', { name: /^confirm booking$/i }));
 
     await waitFor(() => {
       expect(bookingsApi.book).toHaveBeenCalledWith(upcomingEvent.id, 2);

@@ -4,7 +4,12 @@
 
 @layer base {
   body {
-    @apply bg-canvas text-ink font-sans antialiased selection:bg-brand-100 selection:text-brand-900;
+    @apply bg-canvas text-ink font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900;
+    background-image:
+      radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.08) 0px, transparent 45%),
+      radial-gradient(at 100% 10%, rgba(236, 72, 153, 0.07) 0px, transparent 40%),
+      radial-gradient(at 50% 100%, rgba(6, 182, 212, 0.06) 0px, transparent 50%);
+    background-attachment: fixed;
   }
 }
 
@@ -12,14 +17,18 @@
   font-variant-numeric: tabular-nums;
 }
 
-.box-office-pattern {
-  background-color: #141413;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-  background-size: 20px 20px;
+.hero-aurora {
+  background:
+    radial-gradient(circle at 12% 20%, rgba(99, 102, 241, 0.42) 0%, transparent 45%),
+    radial-gradient(circle at 82% 15%, rgba(217, 70, 239, 0.28) 0%, transparent 42%),
+    radial-gradient(circle at 55% 95%, rgba(14, 165, 233, 0.24) 0%, transparent 45%),
+    linear-gradient(135deg, #0b1026 0%, #15183b 52%, #1d1542 100%);
 }
 
-.paper-dot-pattern {
-  background-color: #f6f4ef;
-  background-image: radial-gradient(rgba(20, 20, 19, 0.07) 1px, transparent 1px);
-  background-size: 18px 18px;
+.glass-card {
+  @apply border border-white/70 bg-white/85 backdrop-blur-md shadow-[0_8px_30px_rgba(15,23,42,0.06)];
+}
+
+.glass-dark {
+  @apply border border-white/15 bg-white/10 backdrop-blur-md;
 }

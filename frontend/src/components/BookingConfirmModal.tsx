@@ -10,6 +10,7 @@ interface BookingConfirmModalProps {
   onConfirm: () => void;
   event: EventItem;
   tickets: number;
+  selectedSeats?: string[];
   isLoading: boolean;
   errorMessage?: string | null;
 }
@@ -20,6 +21,7 @@ export function BookingConfirmModal({
   onConfirm,
   event,
   tickets,
+  selectedSeats,
   isLoading,
   errorMessage,
 }: BookingConfirmModalProps) {
@@ -30,20 +32,35 @@ export function BookingConfirmModal({
       isOpen={isOpen}
       onClose={onClose}
       title="Confirm Ticket Booking"
-      description="Please review your ticket summary before confirming."
+      description="Please review your seat summary before completing your reservation."
       maxWidthClass="max-w-md"
     >
       <div className="space-y-4">
         {errorMessage && <Alert tone="error">{errorMessage}</Alert>}
 
-        <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2.5 text-sm">
+        <div className="rounded-2xl border border-indigo-100 bg-gradient-to-br from-slate-50 to-indigo-50/40 p-4 space-y-2.5 text-sm">
           <div>
-            <p className="font-semibold text-slate-900">{event.name}</p>
+            <p className="font-display text-base font-bold text-slate-900">{event.name}</p>
             <p className="text-xs text-slate-500">
               {formatEventDateTime(event.dateTime)} • {event.venue}
             </p>
           </div>
-          <div className="border-t border-slate-200 pt-2.5 space-y-1.5">
+          {selectedSeats && selectedSeats.length > 0 && (
+            <div className="border-t border-indigo-100/80 pt-2.5">
+              <span className="text-xs font-medium text-slate-500">Selected Seats</span>
+              <div className="mt-1.5 flex flex-wrap gap-1.5">
+                {selectedSeats.map((seat) => (
+                  <span
+                    key={seat}
+                    className="rounded-lg bg-indigo-600/10 px-2 py-0.5 font-mono text-xs font-semibold text-indigo-700"
+                  >
+                    {seat}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+          <div className="border-t border-indigo-100/80 pt-2.5 space-y-1.5">
             <div className="flex justify-between text-slate-600">
               <span>Ticket price</span>
               <span className="tabular-nums">{formatCurrency(event.ticketPrice)}</span>
@@ -52,9 +69,11 @@ export function BookingConfirmModal({
               <span>Quantity</span>
               <span className="tabular-nums">{tickets}</span>
             </div>
-            <div className="flex justify-between border-t border-slate-200 pt-2 font-semibold text-slate-900">
+            <div className="flex justify-between border-t border-indigo-100/80 pt-2 font-bold text-slate-900">
               <span>Total payable</span>
-              <span className="text-base tabular-nums">{formatCurrency(total)}</span>
+              <span className="text-base text-indigo-700 tabular-nums">
+                {formatCurrency(total)}
+              </span>
             </div>
           </div>
         </div>

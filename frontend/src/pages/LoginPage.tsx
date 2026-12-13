@@ -53,15 +53,15 @@ export function LoginPage() {
   };
 
   return (
-    <div className="paper-dot-pattern flex min-h-[calc(100vh-9rem)] items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md overflow-hidden rounded-2xl border border-stone-300 bg-white shadow-[0_12px_32px_rgba(20,20,19,0.08)]">
-        <div className="box-office-pattern px-6 py-6 text-center text-[#FAF8F5]">
-          <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-brand-600 text-white shadow-sm">
-            <Ticket className="h-5 w-5" aria-hidden="true" />
+    <div className="flex min-h-[calc(100vh-9rem)] items-center justify-center px-4 py-12">
+      <div className="w-full max-w-md overflow-hidden rounded-2xl border border-white/80 bg-white/90 backdrop-blur-md shadow-[0_20px_50px_rgba(79,70,229,0.14)]">
+        <div className="hero-aurora px-6 py-7 text-center text-white">
+          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500 text-white shadow-lg shadow-indigo-500/30">
+            <Ticket className="h-6 w-6" aria-hidden="true" />
           </div>
           <h1 className="font-display text-2xl font-bold">Welcome back</h1>
-          <p className="mt-1 text-sm text-stone-300">
-            Sign in to book tickets and manage your passes.
+          <p className="mt-1 text-sm text-indigo-100/85">
+            Sign in to pick your seats and manage your passes.
           </p>
         </div>
 
@@ -92,9 +92,9 @@ export function LoginPage() {
             </Button>
           </form>
 
-          <p className="pt-2 text-center text-sm text-stone-600">
+          <p className="pt-2 text-center text-sm text-slate-600">
             Don&apos;t have an account?{' '}
-            <Link to="/register" className="font-semibold text-brand-600 hover:text-brand-700">
+            <Link to="/register" className="font-semibold text-indigo-600 hover:text-indigo-700">
               Create an account
             </Link>
           </p>
