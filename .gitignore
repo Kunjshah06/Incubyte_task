@@ -35,3 +35,6 @@ Thumbs.db
 
 # Generated local temp files
 *.tmp
+
+# TypeScript incremental build info
+*.tsbuildinfo
