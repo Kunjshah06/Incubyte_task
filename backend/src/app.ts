@@ -3,6 +3,7 @@ import cors from 'cors';
 import helmet from 'helmet';
 import { env } from './config/env';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler';
+import authRoutes from './routes/auth.routes';
 import { sendSuccess } from './utils/apiResponse';
 
 export function createApp() {
@@ -20,6 +21,8 @@ export function createApp() {
   app.get('/api/health', (_req, res) => {
     sendSuccess(res, 200, 'Service healthy', { status: 'ok' });
   });
+
+  app.use('/api/auth', authRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
