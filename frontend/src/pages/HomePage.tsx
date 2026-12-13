@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { CalendarX2, RotateCcw, Search, SlidersHorizontal } from 'lucide-react';
+import { CalendarX2, RotateCcw, Search, SlidersHorizontal, Sparkles } from 'lucide-react';
 import { eventsApi } from '../api/eventsApi';
 import { EventCard } from '../components/EventCard';
 import { Alert } from '../components/ui/Alert';
@@ -92,17 +92,19 @@ export function HomePage() {
 
   return (
     <div>
-      {/* Editorial Hero Section */}
-      <section className="border-b border-slate-200 bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+      {/* Obsidian Box-Office Hero Band */}
+      <section className="box-office-pattern border-b border-stone-800 text-stone-100">
+        <div className="mx-auto max-w-7xl px-4 py-9 sm:px-6 sm:py-11 lg:px-8">
           <div className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-widest text-brand-600">
-              Live Experiences & Instant Reservations
-            </p>
-            <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-              Discover upcoming events and book verified seats in seconds.
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-stone-700 bg-stone-900/90 px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-widest text-brand-500">
+              <Sparkles className="h-3 w-3" aria-hidden="true" />
+              Live Season • Instant Verified Seats
+            </span>
+            <h1 className="mt-3 font-display text-3xl font-semibold tracking-tight text-[#FAF8F5] sm:text-4xl lg:text-5xl">
+              Discover upcoming events and book verified seats{' '}
+              <span className="italic text-brand-500">in seconds.</span>
             </h1>
-            <p className="mt-4 text-base text-slate-600 sm:text-lg">
+            <p className="mt-3 text-sm leading-relaxed text-stone-300 sm:text-base">
               Browse concerts, tech summits, theatre premieres, and sporting finals with real-time
               seat inventory and guaranteed atomic reservations.
             </p>
@@ -110,11 +112,11 @@ export function HomePage() {
 
           <form
             onSubmit={handleSearchSubmit}
-            className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
+            className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center"
           >
             <div className="relative flex-1">
               <Search
-                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400"
                 aria-hidden="true"
               />
               <input
@@ -129,7 +131,7 @@ export function HomePage() {
                 }}
                 placeholder="Search by event name, venue, or event code..."
                 aria-label="Search events"
-                className="w-full rounded-xl border border-slate-300 bg-white py-3 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 shadow-sm focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                className="w-full rounded-xl border border-stone-700 bg-stone-900/95 py-3 pl-10 pr-4 text-sm text-white placeholder:text-stone-400 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30"
               />
             </div>
             <div className="flex gap-2">
@@ -140,6 +142,7 @@ export function HomePage() {
                 type="button"
                 variant="outline"
                 size="lg"
+                className="border-stone-700 bg-stone-900 text-stone-100 hover:bg-stone-800 hover:text-white hover:border-stone-600"
                 onClick={() => setShowFilters((prev) => !prev)}
                 leftIcon={<SlidersHorizontal className="h-4 w-4" />}
               >
@@ -150,7 +153,7 @@ export function HomePage() {
 
           {/* Category Filter Pills */}
           <div
-            className="mt-6 flex flex-wrap items-center gap-2"
+            className="mt-5 flex flex-wrap items-center gap-2"
             role="group"
             aria-label="Categories"
           >
@@ -164,10 +167,10 @@ export function HomePage() {
                     setCategory(cat.value);
                     setPage(1);
                   }}
-                  className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-wide transition-colors ${
                     active
-                      ? 'bg-slate-900 text-white shadow-sm'
-                      : 'border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+                      ? 'bg-brand-600 text-white shadow-sm'
+                      : 'border border-stone-700/80 bg-stone-900/70 text-stone-300 hover:border-stone-500 hover:text-white'
                   }`}
                 >
                   {cat.label}
@@ -177,78 +180,88 @@ export function HomePage() {
           </div>
 
           {showFilters && (
-            <div className="mt-5 grid grid-cols-1 gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-2 lg:grid-cols-5">
-              <Input
-                label="Venue"
-                placeholder="e.g. Arena, Hall..."
-                value={venue}
-                onChange={(e) => {
-                  setVenue(e.target.value);
-                  setPage(1);
-                }}
-              />
-              <Input
-                label="Min Price ($)"
-                type="number"
-                min="0"
-                step="1"
-                placeholder="0"
-                value={minPrice}
-                onChange={(e) => {
-                  setMinPrice(e.target.value);
-                  setPage(1);
-                }}
-              />
-              <Input
-                label="Max Price ($)"
-                type="number"
-                min="0"
-                step="1"
-                placeholder="500"
-                value={maxPrice}
-                onChange={(e) => {
-                  setMaxPrice(e.target.value);
-                  setPage(1);
-                }}
-              />
-              <Input
-                label="From Date"
-                type="date"
-                value={startDate}
-                onChange={(e) => {
-                  setStartDate(e.target.value);
-                  setPage(1);
-                }}
-              />
-              <Input
-                label="To Date"
-                type="date"
-                value={endDate}
-                onChange={(e) => {
-                  setEndDate(e.target.value);
-                  setPage(1);
-                }}
-              />
+            <div className="mt-5 grid grid-cols-1 gap-4 rounded-2xl border border-stone-700 bg-stone-900/95 p-4 text-ink sm:grid-cols-2 lg:grid-cols-5">
+              <div className="[&_label]:text-stone-300">
+                <Input
+                  label="Venue"
+                  placeholder="e.g. Arena, Hall..."
+                  value={venue}
+                  onChange={(e) => {
+                    setVenue(e.target.value);
+                    setPage(1);
+                  }}
+                />
+              </div>
+              <div className="[&_label]:text-stone-300">
+                <Input
+                  label="Min Price ($)"
+                  type="number"
+                  min="0"
+                  step="1"
+                  placeholder="0"
+                  value={minPrice}
+                  onChange={(e) => {
+                    setMinPrice(e.target.value);
+                    setPage(1);
+                  }}
+                />
+              </div>
+              <div className="[&_label]:text-stone-300">
+                <Input
+                  label="Max Price ($)"
+                  type="number"
+                  min="0"
+                  step="1"
+                  placeholder="500"
+                  value={maxPrice}
+                  onChange={(e) => {
+                    setMaxPrice(e.target.value);
+                    setPage(1);
+                  }}
+                />
+              </div>
+              <div className="[&_label]:text-stone-300">
+                <Input
+                  label="From Date"
+                  type="date"
+                  value={startDate}
+                  onChange={(e) => {
+                    setStartDate(e.target.value);
+                    setPage(1);
+                  }}
+                />
+              </div>
+              <div className="[&_label]:text-stone-300">
+                <Input
+                  label="To Date"
+                  type="date"
+                  value={endDate}
+                  onChange={(e) => {
+                    setEndDate(e.target.value);
+                    setPage(1);
+                  }}
+                />
+              </div>
             </div>
           )}
         </div>
       </section>
 
       {/* Upcoming Events Listing */}
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <section className="mx-auto max-w-7xl px-4 py-9 sm:px-6 lg:px-8">
+        <div className="mb-6 flex flex-col gap-4 border-b border-stone-200/80 pb-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 className="text-xl font-bold text-slate-900">
+            <h2 className="font-display text-2xl font-bold text-ink">
               {hasFilters ? 'Filtered Upcoming Events' : 'Upcoming Events'}
             </h2>
             {data && (
-              <p className="text-sm text-slate-500 tabular-nums">
+              <p className="mt-0.5 font-mono text-xs text-stone-500 tabular-nums">
                 Showing {data.events.length} of {data.pagination.total} upcoming events
               </p>
             )}
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-end gap-3">
             {hasFilters && (
               <Button
                 variant="ghost"
@@ -293,13 +306,13 @@ export function HomePage() {
             {Array.from({ length: 6 }).map((_, i) => (
               <div
                 key={i}
-                className="h-72 animate-pulse rounded-xl border border-slate-200 bg-white p-5"
+                className="h-80 animate-pulse rounded-2xl border border-stone-200 bg-white p-5"
               >
-                <div className="h-10 w-24 rounded-lg bg-slate-200" />
-                <div className="mt-4 h-6 w-3/4 rounded bg-slate-200" />
-                <div className="mt-2 h-4 w-full rounded bg-slate-100" />
-                <div className="mt-6 h-4 w-1/2 rounded bg-slate-100" />
-                <div className="mt-10 h-9 w-full rounded-lg bg-slate-200" />
+                <div className="h-10 w-24 rounded-lg bg-stone-200" />
+                <div className="mt-4 h-6 w-3/4 rounded bg-stone-200" />
+                <div className="mt-2 h-4 w-full rounded bg-stone-100" />
+                <div className="mt-6 h-4 w-1/2 rounded bg-stone-100" />
+                <div className="mt-14 h-9 w-full rounded-lg bg-stone-200" />
               </div>
             ))}
           </div>

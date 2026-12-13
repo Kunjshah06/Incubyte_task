@@ -5,13 +5,13 @@ import { EventMutationPayload, eventsApi } from '../api/eventsApi';
 import { AddSeatsModal } from '../components/AddSeatsModal';
 import { AdminEventModal } from '../components/AdminEventModal';
 import { Alert } from '../components/ui/Alert';
-import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { ConfirmDialog } from '../components/ui/ConfirmDialog';
 import { EmptyState, LoadingScreen, Pagination } from '../components/ui/Feedback';
 import { Select } from '../components/ui/Select';
 import { EventItem } from '../types/api';
+import { getCategoryVisual } from '../utils/categoryTheme';
 import {
   extractErrorMessage,
   formatCurrency,
@@ -141,10 +141,15 @@ export function AdminDashboardPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 border-b border-stone-200/80 pb-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900">Admin Dashboard</h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="font-mono text-[11px] uppercase tracking-widest text-brand-600">
+            Box Office Operations
+          </p>
+          <h1 className="mt-1 font-display text-3xl font-bold tracking-tight text-ink">
+            Admin Dashboard
+          </h1>
+          <p className="mt-1 text-sm text-stone-600">
             Manage event catalog, monitor seat inventory, and adjust capacities safely.
           </p>
         </div>
@@ -164,53 +169,65 @@ export function AdminDashboardPage() {
       </div>
 
       {/* Overview Stats */}
-      <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Card className="p-5">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium uppercase tracking-wider text-slate-500">
-              Total Events
-            </span>
-            <Calendar className="h-4 w-4 text-brand-600" />
+      <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <Card className="overflow-hidden">
+          <div className="h-1 bg-ink" aria-hidden="true" />
+          <div className="p-5">
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-stone-500">
+                Total Events
+              </span>
+              <Calendar className="h-4 w-4 text-ink" />
+            </div>
+            <p className="mt-2 text-3xl font-bold text-ink tabular-nums">
+              {stats ? stats.totalEvents : '—'}
+            </p>
           </div>
-          <p className="mt-2 text-2xl font-bold text-slate-900 tabular-nums">
-            {stats ? stats.totalEvents : '—'}
-          </p>
         </Card>
 
-        <Card className="p-5">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium uppercase tracking-wider text-slate-500">
-              Upcoming Events
-            </span>
-            <Users className="h-4 w-4 text-emerald-600" />
+        <Card className="overflow-hidden">
+          <div className="h-1 bg-emerald-600" aria-hidden="true" />
+          <div className="p-5">
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-stone-500">
+                Upcoming Events
+              </span>
+              <Users className="h-4 w-4 text-emerald-600" />
+            </div>
+            <p className="mt-2 text-3xl font-bold text-ink tabular-nums">
+              {stats ? stats.upcomingEvents : '—'}
+            </p>
           </div>
-          <p className="mt-2 text-2xl font-bold text-slate-900 tabular-nums">
-            {stats ? stats.upcomingEvents : '—'}
-          </p>
         </Card>
 
-        <Card className="p-5">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium uppercase tracking-wider text-slate-500">
-              Confirmed Bookings
-            </span>
-            <TicketCheck className="h-4 w-4 text-brand-600" />
+        <Card className="overflow-hidden">
+          <div className="h-1 bg-brand-600" aria-hidden="true" />
+          <div className="p-5">
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-stone-500">
+                Confirmed Bookings
+              </span>
+              <TicketCheck className="h-4 w-4 text-brand-600" />
+            </div>
+            <p className="mt-2 text-3xl font-bold text-ink tabular-nums">
+              {stats ? stats.totalConfirmedBookings : '—'}
+            </p>
           </div>
-          <p className="mt-2 text-2xl font-bold text-slate-900 tabular-nums">
-            {stats ? stats.totalConfirmedBookings : '—'}
-          </p>
         </Card>
 
-        <Card className="p-5">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium uppercase tracking-wider text-slate-500">
-              Available Seats
-            </span>
-            <Armchair className="h-4 w-4 text-amber-600" />
+        <Card className="overflow-hidden">
+          <div className="h-1 bg-amber-600" aria-hidden="true" />
+          <div className="p-5">
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-stone-500">
+                Available Seats
+              </span>
+              <Armchair className="h-4 w-4 text-amber-600" />
+            </div>
+            <p className="mt-2 text-3xl font-bold text-ink tabular-nums">
+              {stats ? `${stats.availableSeats} / ${stats.totalSeats}` : '—'}
+            </p>
           </div>
-          <p className="mt-2 text-2xl font-bold text-slate-900 tabular-nums">
-            {stats ? `${stats.availableSeats} / ${stats.totalSeats}` : '—'}
-          </p>
         </Card>
       </div>
 
@@ -232,12 +249,12 @@ export function AdminDashboardPage() {
             <div className="flex-1">
               <label
                 htmlFor="admin-event-search"
-                className="mb-1.5 block text-sm font-medium text-slate-700"
+                className="mb-1.5 block text-sm font-medium text-stone-700"
               >
                 Search Events
               </label>
               <div className="relative">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
                 <input
                   id="admin-event-search"
                   type="search"
@@ -247,7 +264,7 @@ export function AdminDashboardPage() {
                     setSearch(e.target.value);
                     setPage(1);
                   }}
-                  className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm text-slate-900 focus:border-brand-600 focus:outline-none"
+                  className="w-full rounded-xl border border-stone-300 bg-white py-2.5 pl-9 pr-3 text-sm text-ink focus:border-brand-600 focus:outline-none"
                 />
               </div>
             </div>
@@ -265,7 +282,7 @@ export function AdminDashboardPage() {
             </div>
           </div>
 
-          <label className="inline-flex items-center gap-2 text-sm font-medium text-slate-700">
+          <label className="inline-flex items-center gap-2 text-sm font-medium text-stone-700">
             <input
               type="checkbox"
               checked={includePast}
@@ -273,7 +290,7 @@ export function AdminDashboardPage() {
                 setIncludePast(e.target.checked);
                 setPage(1);
               }}
-              className="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
+              className="h-4 w-4 rounded border-stone-300 text-brand-600 focus:ring-brand-500"
             />
             Include past events
           </label>
@@ -308,8 +325,8 @@ export function AdminDashboardPage() {
         ) : (
           <Card className="overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
-                <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <table className="min-w-full divide-y divide-stone-200 text-left text-sm">
+                <thead className="bg-canvas font-mono text-[11px] font-semibold uppercase tracking-wider text-stone-500">
                   <tr>
                     <th className="px-5 py-3.5">Event</th>
                     <th className="px-5 py-3.5">Category</th>
@@ -319,34 +336,37 @@ export function AdminDashboardPage() {
                     <th className="px-5 py-3.5 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 bg-white">
+                <tbody className="divide-y divide-stone-100 bg-white">
                   {eventsQuery.data.events.map((evt) => {
                     const past = isEventPast(evt.dateTime);
+                    const visual = getCategoryVisual(evt.category);
                     return (
-                      <tr key={evt.id} className="hover:bg-slate-50/70">
+                      <tr key={evt.id} className="hover:bg-canvas/60 transition-colors">
                         <td className="px-5 py-4">
-                          <div className="font-semibold text-slate-900">{evt.name}</div>
-                          <div className="text-xs text-slate-500">
+                          <div className="font-semibold text-ink">{evt.name}</div>
+                          <div className="font-mono text-xs text-stone-500">
                             {evt.eventCode} • {evt.venue}
                           </div>
                         </td>
                         <td className="px-5 py-4">
-                          <Badge tone="brand" className="capitalize">
+                          <span
+                            className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium capitalize ${visual.badgeClass}`}
+                          >
                             {evt.category}
-                          </Badge>
+                          </span>
                         </td>
-                        <td className="whitespace-nowrap px-5 py-4 text-slate-600">
+                        <td className="whitespace-nowrap px-5 py-4 text-stone-600">
                           <div>{formatEventDateTime(evt.dateTime)}</div>
                           {past && (
-                            <span className="text-xs font-medium text-slate-400">Past event</span>
+                            <span className="text-xs font-medium text-stone-400">Past event</span>
                           )}
                         </td>
-                        <td className="whitespace-nowrap px-5 py-4 font-semibold text-slate-900 tabular-nums">
+                        <td className="whitespace-nowrap px-5 py-4 font-semibold text-ink tabular-nums">
                           {formatCurrency(evt.ticketPrice)}
                         </td>
-                        <td className="whitespace-nowrap px-5 py-4 tabular-nums">
-                          <span className="font-semibold text-slate-900">{evt.availableSeats}</span>
-                          <span className="text-slate-400"> / {evt.totalSeats}</span>
+                        <td className="whitespace-nowrap px-5 py-4 font-mono text-xs tabular-nums">
+                          <span className="font-semibold text-ink">{evt.availableSeats}</span>
+                          <span className="text-stone-400"> / {evt.totalSeats}</span>
                         </td>
                         <td className="px-5 py-4">
                           <div className="flex justify-end gap-2">
@@ -376,7 +396,7 @@ export function AdminDashboardPage() {
                             <Button
                               variant="outline"
                               size="sm"
-                              className="border-rose-200 text-rose-700 hover:bg-rose-50"
+                              className="border-rose-200 text-rose-700 hover:bg-rose-50 hover:border-rose-300"
                               onClick={() => setDeletingEvent(evt)}
                               leftIcon={<Trash2 className="h-3.5 w-3.5" />}
                             >

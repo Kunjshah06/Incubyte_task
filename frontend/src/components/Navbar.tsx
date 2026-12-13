@@ -16,21 +16,26 @@ export function Navbar() {
   };
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `text-sm font-medium transition-colors ${
-      isActive ? 'text-brand-600' : 'text-slate-600 hover:text-slate-900'
+    `rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
+      isActive ? 'bg-stone-900 text-white' : 'text-stone-600 hover:bg-stone-100 hover:text-ink'
     }`;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 border-b border-stone-200/80 bg-[#FAF9F6]/95 backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link to="/" className="flex items-center gap-2.5 text-slate-900">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 text-white shadow-sm">
+        <Link to="/" className="flex items-center gap-2.5 text-ink group">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 text-white shadow-sm transition-transform group-hover:-rotate-3">
             <Ticket className="h-5 w-5" aria-hidden="true" />
           </span>
-          <span className="text-lg font-bold tracking-tight">StagePass</span>
+          <div className="flex items-baseline gap-1.5">
+            <span className="font-display text-xl font-bold tracking-tight">StagePass</span>
+            <span className="hidden font-mono text-[10px] font-medium uppercase tracking-widest text-stone-400 sm:inline">
+              Box Office
+            </span>
+          </div>
         </Link>
 
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Main navigation">
+        <nav className="hidden items-center gap-2 md:flex" aria-label="Main navigation">
           <NavLink to="/" end className={navLinkClass}>
             Discover Events
           </NavLink>
@@ -42,7 +47,7 @@ export function Navbar() {
           {isAdmin && (
             <NavLink to="/admin" className={navLinkClass}>
               <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="h-4 w-4 text-brand-600" aria-hidden="true" />
+                <ShieldCheck className="h-4 w-4 text-brand-500" aria-hidden="true" />
                 Admin Dashboard
               </span>
             </NavLink>
@@ -52,11 +57,11 @@ export function Navbar() {
         <div className="hidden items-center gap-3 md:flex">
           {isAuthenticated && user ? (
             <>
-              <div className="flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700">
-                <UserIcon className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
+              <div className="flex items-center gap-2 rounded-full border border-stone-200 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 shadow-sm">
+                <UserIcon className="h-3.5 w-3.5 text-stone-500" aria-hidden="true" />
                 <span>{user.name}</span>
                 {isAdmin && (
-                  <span className="rounded-full bg-brand-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-brand-700">
+                  <span className="rounded-full bg-brand-100 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide text-brand-700">
                     Admin
                   </span>
                 )}
@@ -74,13 +79,13 @@ export function Navbar() {
             <>
               <Link
                 to="/login"
-                className="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
+                className="rounded-lg px-3.5 py-2 text-sm font-medium text-stone-700 hover:bg-stone-200/60"
               >
                 Log in
               </Link>
               <Link
                 to="/register"
-                className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-slate-800"
+                className="rounded-xl bg-ink px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-stone-800 transition-colors"
               >
                 Sign up
               </Link>
@@ -90,7 +95,7 @@ export function Navbar() {
 
         <button
           type="button"
-          className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 md:hidden"
+          className="rounded-lg p-2 text-stone-700 hover:bg-stone-200/60 md:hidden"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
         >
@@ -99,8 +104,8 @@ export function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-slate-200 bg-white px-4 py-4 md:hidden">
-          <div className="flex flex-col space-y-3">
+        <div className="border-t border-stone-200 bg-white px-4 py-4 md:hidden">
+          <div className="flex flex-col space-y-2">
             <NavLink to="/" end className={navLinkClass} onClick={() => setMobileOpen(false)}>
               Discover Events
             </NavLink>
@@ -118,10 +123,10 @@ export function Navbar() {
                 Admin Dashboard
               </NavLink>
             )}
-            <div className="border-t border-slate-100 pt-3">
+            <div className="border-t border-stone-100 pt-3">
               {isAuthenticated && user ? (
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-medium text-slate-700">
+                  <span className="text-sm font-medium text-stone-700">
                     {user.name} ({user.role})
                   </span>
                   <Button variant="outline" size="sm" onClick={handleLogout}>
@@ -133,14 +138,14 @@ export function Navbar() {
                   <Link
                     to="/login"
                     onClick={() => setMobileOpen(false)}
-                    className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-center text-sm font-medium text-slate-700"
+                    className="flex-1 rounded-lg border border-stone-300 px-3 py-2 text-center text-sm font-medium text-stone-700"
                   >
                     Log in
                   </Link>
                   <Link
                     to="/register"
                     onClick={() => setMobileOpen(false)}
-                    className="flex-1 rounded-lg bg-slate-900 px-3 py-2 text-center text-sm font-medium text-white"
+                    className="flex-1 rounded-lg bg-ink px-3 py-2 text-center text-sm font-medium text-white"
                   >
                     Sign up
                   </Link>

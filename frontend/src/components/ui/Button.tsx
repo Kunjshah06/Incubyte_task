@@ -13,21 +13,21 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-brand-600 text-white hover:bg-brand-700 focus-visible:ring-brand-500 shadow-sm disabled:bg-brand-300',
+    'bg-brand-600 text-white hover:bg-brand-700 focus-visible:ring-brand-500 shadow-sm disabled:bg-stone-200 disabled:text-stone-400 disabled:shadow-none',
   secondary:
-    'bg-slate-900 text-white hover:bg-slate-800 focus-visible:ring-slate-900 shadow-sm disabled:bg-slate-400',
+    'bg-ink text-white hover:bg-stone-800 focus-visible:ring-ink shadow-sm disabled:bg-stone-300 disabled:text-stone-500',
   outline:
-    'bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 focus-visible:ring-brand-500 disabled:text-slate-400',
+    'bg-white text-stone-800 border border-stone-300 hover:bg-stone-50 hover:border-stone-400 focus-visible:ring-brand-500 disabled:bg-stone-50 disabled:text-stone-400',
   danger:
     'bg-rose-600 text-white hover:bg-rose-700 focus-visible:ring-rose-500 shadow-sm disabled:bg-rose-300',
   ghost:
-    'bg-transparent text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus-visible:ring-slate-400',
+    'bg-transparent text-stone-600 hover:bg-stone-200/60 hover:text-ink focus-visible:ring-stone-400',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: 'px-3 py-1.5 text-xs font-medium rounded-lg gap-1.5',
-  md: 'px-4 py-2 text-sm font-medium rounded-lg gap-2',
-  lg: 'px-5 py-2.5 text-base font-medium rounded-xl gap-2',
+  sm: 'px-3 py-1.5 text-xs font-semibold rounded-lg gap-1.5',
+  md: 'px-4 py-2 text-sm font-semibold rounded-lg gap-2',
+  lg: 'px-5 py-2.5 text-sm font-semibold rounded-xl gap-2',
 };
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
@@ -50,7 +50,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         type={type}
         disabled={disabled || isLoading}
-        className={`inline-flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
+        className={`inline-flex items-center justify-center transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
         {...props}
       >
         {isLoading ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : leftIcon}

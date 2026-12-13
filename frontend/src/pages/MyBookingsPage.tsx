@@ -6,10 +6,10 @@ import { bookingsApi } from '../api/bookingsApi';
 import { Alert } from '../components/ui/Alert';
 import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
-import { Card } from '../components/ui/Card';
 import { ConfirmDialog } from '../components/ui/ConfirmDialog';
 import { EmptyState, LoadingScreen } from '../components/ui/Feedback';
 import { BookingItem } from '../types/api';
+import { getCategoryVisual } from '../utils/categoryTheme';
 import {
   extractErrorMessage,
   formatCurrency,
@@ -57,11 +57,16 @@ export function MyBookingsPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-4 border-b border-stone-200/80 pb-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900">My Bookings</h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Review your confirmed reservations, historical totals, and cancellation status.
+          <p className="font-mono text-[11px] uppercase tracking-widest text-brand-600">
+            Reservation Passbook
+          </p>
+          <h1 className="mt-1 font-display text-3xl font-bold tracking-tight text-ink">
+            My Bookings
+          </h1>
+          <p className="mt-1 text-sm text-stone-600">
+            Review your confirmed passes, historical totals, and cancellation status.
           </p>
         </div>
 
@@ -97,16 +102,16 @@ export function MyBookingsPage() {
         </Alert>
       )}
 
-      <div className="mt-6 space-y-4">
+      <div className="mt-6 space-y-5">
         {bookings.length === 0 ? (
           <EmptyState
             icon={<Ticket className="h-6 w-6" />}
             title="No bookings yet"
-            description="When you book tickets for an upcoming event, your confirmation and receipts will appear here."
+            description="When you book tickets for an upcoming event, your confirmation passes and receipts will appear here."
             action={
               <Link
                 to="/"
-                className="inline-flex items-center rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700"
+                className="inline-flex items-center rounded-xl bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700"
               >
                 Explore Upcoming Events
               </Link>
@@ -117,80 +122,97 @@ export function MyBookingsPage() {
             const isConfirmed = booking.status === 'CONFIRMED';
             const eventStarted = isEventPast(booking.event.dateTime);
             const canCancel = isConfirmed && !eventStarted;
+            const visual = getCategoryVisual(booking.event.category);
 
             return (
-              <Card
+              <div
                 key={booking.id}
-                className={`p-5 sm:p-6 transition-opacity ${
-                  !isConfirmed ? 'bg-slate-50/80 opacity-90' : ''
+                className={`relative flex flex-col overflow-hidden rounded-2xl border border-stone-200/90 bg-white shadow-[0_2px_8px_rgba(20,20,19,0.04)] sm:flex-row ${
+                  !isConfirmed ? 'bg-stone-50/80 opacity-90' : ''
                 }`}
               >
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                  <div className="space-y-2">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Badge tone={isConfirmed ? 'success' : 'danger'}>{booking.status}</Badge>
-                      <Badge tone="brand" className="capitalize">
-                        {booking.event.category}
-                      </Badge>
-                      <span className="font-mono text-xs text-slate-400">ID: {booking.id}</span>
-                    </div>
+                {/* Status / Category Vertical Strip */}
+                <div
+                  className={`h-1.5 w-full sm:h-auto sm:w-2 ${
+                    isConfirmed ? visual.accentBar : 'bg-stone-300'
+                  }`}
+                  aria-hidden="true"
+                />
 
-                    <Link
-                      to={`/events/${booking.event.id}`}
-                      className="block text-xl font-semibold text-slate-900 hover:text-brand-600"
+                {/* Left Main Pass Details */}
+                <div className="flex-1 p-5 sm:p-6">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Badge tone={isConfirmed ? 'success' : 'danger'}>{booking.status}</Badge>
+                    <span
+                      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium capitalize ${visual.badgeClass}`}
                     >
-                      {booking.event.name}
-                    </Link>
-
-                    <div className="flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-slate-600">
-                      <span className="inline-flex items-center gap-1.5">
-                        <Calendar className="h-4 w-4 text-slate-400" />
-                        {formatEventDateTime(booking.event.dateTime)}
-                      </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <MapPin className="h-4 w-4 text-slate-400" />
-                        {booking.event.venue}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-col items-start gap-2 sm:items-end">
-                    <div className="text-left sm:text-right">
-                      <p className="text-xs text-slate-500">
-                        {booking.tickets} {booking.tickets === 1 ? 'ticket' : 'tickets'}
-                      </p>
-                      <p className="text-xl font-bold text-slate-900 tabular-nums">
-                        {formatCurrency(booking.totalPrice)}
-                      </p>
-                    </div>
-
-                    {canCancel ? (
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        className="border-rose-200 text-rose-700 hover:bg-rose-50"
-                        leftIcon={<XCircle className="h-4 w-4" />}
-                        onClick={() => setSelectedToCancel(booking)}
-                      >
-                        Cancel Booking
-                      </Button>
-                    ) : isConfirmed && eventStarted ? (
-                      <span className="text-xs font-medium text-slate-400">
-                        Event started — cancellation closed
-                      </span>
-                    ) : null}
-                  </div>
-                </div>
-
-                <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1 border-t border-slate-100 pt-3 text-xs text-slate-500">
-                  <span>Booked on {formatEventDateTime(booking.bookedAt)}</span>
-                  {booking.cancelledAt && (
-                    <span className="text-rose-700">
-                      Cancelled on {formatEventDateTime(booking.cancelledAt)}
+                      {booking.event.category}
                     </span>
-                  )}
+                    <span className="font-mono text-xs text-stone-400">ID: {booking.id}</span>
+                  </div>
+
+                  <Link
+                    to={`/events/${booking.event.id}`}
+                    className="mt-2.5 block font-display text-xl font-bold text-ink hover:text-brand-600 transition-colors"
+                  >
+                    {booking.event.name}
+                  </Link>
+
+                  <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-stone-600">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Calendar className="h-4 w-4 text-stone-400" />
+                      {formatEventDateTime(booking.event.dateTime)}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <MapPin className="h-4 w-4 text-stone-400" />
+                      {booking.event.venue}
+                    </span>
+                  </div>
+
+                  <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1 border-t border-stone-100 pt-3 font-mono text-[11px] text-stone-500">
+                    <span>Booked on {formatEventDateTime(booking.bookedAt)}</span>
+                    {booking.cancelledAt && (
+                      <span className="text-rose-700">
+                        Cancelled on {formatEventDateTime(booking.cancelledAt)}
+                      </span>
+                    )}
+                  </div>
                 </div>
-              </Card>
+
+                {/* Perforated Pass Divider */}
+                <div
+                  className="hidden w-0 border-l-2 border-dashed border-stone-200 sm:block"
+                  aria-hidden="true"
+                />
+
+                {/* Right Tear-off Price & Action Stub */}
+                <div className="flex flex-row items-center justify-between gap-3 border-t border-dashed border-stone-200 bg-[#FCFBF8] px-5 py-4 sm:w-52 sm:flex-col sm:items-end sm:justify-center sm:border-t-0 sm:px-6">
+                  <div className="text-left sm:text-right">
+                    <p className="font-mono text-xs text-stone-500">
+                      {booking.tickets} {booking.tickets === 1 ? 'ticket' : 'tickets'}
+                    </p>
+                    <p className="text-2xl font-bold text-ink tabular-nums">
+                      {formatCurrency(booking.totalPrice)}
+                    </p>
+                  </div>
+
+                  {canCancel ? (
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="border-rose-200 text-rose-700 hover:bg-rose-50 hover:border-rose-300"
+                      leftIcon={<XCircle className="h-4 w-4" />}
+                      onClick={() => setSelectedToCancel(booking)}
+                    >
+                      Cancel Booking
+                    </Button>
+                  ) : isConfirmed && eventStarted ? (
+                    <span className="text-right text-xs font-medium text-stone-400">
+                      Event started — cancellation closed
+                    </span>
+                  ) : null}
+                </div>
+              </div>
             );
           })
         )}

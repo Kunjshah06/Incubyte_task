@@ -35,10 +35,10 @@ All test suites were executed against real PostgreSQL 16.6 databases (`event_boo
   - `src/test/BookingFlows.test.tsx` — 4 passed (disabled booking when unauthenticated, disabled booking when sold out, booking confirmation modal flow, My Bookings history & cancellation confirmation dialog)
   - `src/test/AdminRouteAndDashboard.test.tsx` — 3 passed (unauthenticated redirect to login, regular USER blocked with Access Restricted, ADMIN stats & event table rendering)
 - **V8 Coverage**:
-  - Statements: **68.78%**
-  - Branches: **71.74%**
-  - Functions: **42.85%**
-  - Lines: **68.78%**
+  - Statements: **69.90%**
+  - Branches: **71.48%**
+  - Functions: **43.36%**
+  - Lines: **69.90%**
 
 ## 4. End-to-End Playwright Verification (`npm run test:e2e`)
 

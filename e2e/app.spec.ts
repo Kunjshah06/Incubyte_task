@@ -19,7 +19,7 @@ test.describe('Full-Stack Event Ticket Booking End-to-End Workflows', () => {
     await page.goto('/');
     await expect(page.getByRole('heading', { name: 'Upcoming Events', exact: true })).toBeVisible();
     await expect(page.getByText('Aurora Synthwave Live Tour')).toBeVisible();
-    await page.screenshot({ path: 'screenshots/01-homepage-discovery.png', fullPage: false });
+    await page.screenshot({ path: 'screenshots/01-homepage-discovery.png', fullPage: true });
 
     // Mobile responsive layout verification & screenshot
     await page.setViewportSize({ width: 390, height: 844 });
@@ -67,6 +67,7 @@ test.describe('Full-Stack Event Ticket Booking End-to-End Workflows', () => {
     await expect(page.getByText(/updated capacity/i)).toBeVisible();
     await expect(row).toContainText('15 / 15');
 
+    await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({ path: 'screenshots/05-admin-dashboard.png', fullPage: false });
 
     // Admin logs out
